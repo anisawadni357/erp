@@ -1,0 +1,137 @@
+{
+  "document_id": 4,
+  "date_paiement": "2025-04-10T10:30:00.000Z",
+  "reference": "PAY-0001",
+  "montant_total": 150600.00,
+  "montant_ttc": 150600.00,
+  "net_a_payer": 150600.00,
+  "retenue_source": true,
+  "Montant_RS": 1500.00,
+  "avec_timbre_fiscal": true,
+  "Taux_RS": 0.0050,
+  "montant_timbre_fiscal": 753.00,
+  "user_id": 1,
+  "station_id": 1,
+  "statut": "paye",
+  "avoir_id": null,
+  "type": "facture",
+  "lignes_paiement": [
+    {
+      "document_id": 4,
+      "type_paiement": "espece",
+      "montant": 50000.00,
+      "date_reglement": "2025-04-10T10:30:00.000Z",
+      "solde_primaire": 0.00,
+      "solde_secondaire": 0.00,
+      "porteur": null,
+      "banque_id": null,
+      "numero_cheque": null,
+      "informations_virement": null,
+      "compte_bancaire_id": null,
+      "compte_source": null,
+      "numero_traite": null,
+      "date_echeance": null,
+      "statut": "valide",
+      "action": "vide"
+    },
+    {
+      "document_id": 4,
+      "type_paiement": "cheque",
+      "montant": 100600.00,
+      "date_reglement": "2025-04-10T10:30:00.000Z",
+      "solde_primaire": 0.00,
+      "solde_secondaire": 0.00,
+      "porteur": "John Doe",
+      "banque_id": 5,
+      "numero_cheque": "CHQ-987654",
+      "informations_virement": null,
+      "compte_bancaire_id": 3,
+      "compte_source": null,
+      "numero_traite": null,
+      "date_echeance": null,
+      "statut": "en_attente",
+      "action": "vide"
+    },
+    {
+      "document_id": 4,
+      "type_paiement": "virement",
+      "montant": 50000.00,
+      "date_reglement": "2025-04-10T10:30:00.000Z",
+      "solde_primaire": 0.00,
+      "solde_secondaire": 0.00,
+      "porteur": null,
+      "banque_id": null,
+      "numero_cheque": null,
+      "informations_virement": "Virement bancaire effectué depuis compte principal",
+      "compte_bancaire_id": 2,
+      "compte_source": "COMPTE-001",
+      "numero_traite": null,
+      "date_echeance": null,
+      "statut": "valide",
+      "action": "vide"
+    },
+    {
+      "document_id": 4,
+      "type_paiement": "traite",
+      "montant": 50000.00,
+      "date_reglement": "2025-04-10T10:30:00.000Z",
+      "solde_primaire": 0.00,
+      "solde_secondaire": 0.00,
+      "porteur": null,
+      "banque_id": 5,
+      "numero_cheque": null,
+      "informations_virement": null,
+      "compte_bancaire_id": null,
+      "compte_source": null,
+      "numero_traite": "TRA-123456",
+      "date_echeance": "2025-05-10T00:00:00.000Z",
+      "statut": "en_attente",
+      "action": "vide"
+    }
+  ],
+  "paiements_non_affectes": [
+    {
+      "document_id": 4,
+      "date": "2025-04-10",
+      "type": "cheque",
+      "numero": "CHQ-001234",
+      "montant": 50000.00,
+      "reference": "REF-CHQ-001",
+      "action": "vide"
+    },
+    {
+      "document_id": 4,
+      "date": "2025-04-09",
+      "type": "virement",
+      "numero": "VIR-005678",
+      "montant": 30000.00,
+      "reference": "REF-VIR-002",
+      "action": "vide"
+    },
+    {
+      "document_id": 4,
+      "date": "2025-04-08",
+      "type": "espece",
+      "numero": null,
+      "montant": 20000.00,
+      "reference": "REF-ESP-003",
+      "action": "vide"
+    }
+  ],
+  "avoir": [
+    {
+      "document_id": 4,
+      "montant": 50000.00,
+      "reference": "REF-CHQ-005",
+      "action": "vide"
+    },
+    {
+      "document_id": 4,
+      "montant": 30000.00,
+      "reference": "REF-AVO-002",
+      "action": "vide"
+    }
+  ]
+}
+
+

@@ -1,0 +1,212 @@
+{
+  "description": "Exemples JSON pour tester les APIs d'avances en espèce",
+  "examples": {
+    "create_avance_espece": {
+      "description": "Créer une avance en espèce pour un client",
+      "method": "POST",
+      "url": "http://127.0.0.1:4000/api/tresorerie/avances-espece",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "client_id": 178,
+        "montant": 500.00,
+        "note": "Avance en espèce pour commande future",
+        "date_operation": "2025-01-15T10:30:00.000Z",
+        "solde_type": "secondaire",
+        "user_id": 4,
+        "station_id": 8
+      },
+      "response_example": {
+        "success": true,
+        "message": "Avance en espèce créée avec succès",
+        "data": {
+          "tresorerie": {
+            "id": 253,
+            "montant": 500.00,
+            "date_operation": "2025-01-15T10:30:00.000Z",
+            "note": "Avance en espèce pour commande future"
+          },
+          "solde_tresorerie": {
+            "montant_total": 500.00,
+            "montant_espece": 500.00
+          },
+          "solde_avance_client": {
+            "client_id": 178,
+            "solde_avance": 500.00
+          }
+        }
+      }
+    },
+    "get_solde_avance_client": {
+      "description": "Récupérer le solde avance d'un client",
+      "method": "GET",
+      "url": "http://127.0.0.1:4000/api/tresorerie/avances-espece/client/178/station/8",
+      "response_example": {
+        "success": true,
+        "message": "Solde avance récupéré avec succès",
+        "data": {
+          "client_id": 178,
+          "station_id": 8,
+          "solde_avance": 500.00,
+          "note_avance": "Avance en espèce pour commande future",
+          "date_derniere_maj_avance": "2025-01-15T10:30:00.000Z",
+          "dernier_mouvement_avance_id": 253,
+          "historique": [
+            {
+              "id": 1,
+              "tresorerie_id": 253,
+              "client_id": 178,
+              "station_id": 8,
+              "solde_avant": 0.000,
+              "solde_apres": 500.00,
+              "montant_mouvement": 500.00,
+              "type_mouvement": "ajout",
+              "document_id": null,
+              "note": "Avance en espèce pour commande future",
+              "created_at": "2025-01-15T10:30:00.000Z",
+              "tresorerie": {
+                "id": 253,
+                "date_operation": "2025-01-15T10:30:00.000Z",
+                "montant": 500.00,
+                "note": "Avance en espèce pour commande future"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "update_solde_avance_client": {
+      "description": "Modifier le solde avance et/ou la note avance d'un client",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:4000/api/tresorerie/avances-espece/client/178/station/8",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body_examples": {
+        "modifier_solde_seulement": {
+          "solde_avance": 750.00,
+          "user_id": 4
+        },
+        "modifier_note_seulement": {
+          "note_avance": "Note mise à jour - Avance pour commande spéciale"
+        },
+        "modifier_solde_et_note": {
+          "solde_avance": 1000.00,
+          "note_avance": "Avance augmentée pour commande urgente"
+        }
+      },
+      "response_example": {
+        "success": true,
+        "message": "Solde avance et/ou note avance mis à jour avec succès",
+        "data": {
+          "client_id": 178,
+          "station_id": 8,
+          "solde_avance": {
+            "avant": 500.00,
+            "apres": 750.00,
+            "changement": 250.00
+          },
+          "note_avance": {
+            "avant": "Avance en espèce pour commande future",
+            "apres": "Note mise à jour - Avance pour commande spéciale"
+          },
+          "tresorerie_id": 254
+        }
+      }
+    },
+    "get_historique_avances_client": {
+      "description": "Récupérer l'historique des avances d'un client",
+      "method": "GET",
+      "url": "http://127.0.0.1:4000/api/tresorerie/avances-espece/client/178/station/8/historique?page=1&limit=20",
+      "response_example": {
+        "success": true,
+        "message": "Historique des avances récupéré avec succès",
+        "data": {
+          "historique": [
+            {
+              "id": 1,
+              "tresorerie_id": 253,
+              "client_id": 178,
+              "station_id": 8,
+              "solde_avant": 0.000,
+              "solde_apres": 500.00,
+              "montant_mouvement": 500.00,
+              "type_mouvement": "ajout",
+              "document_id": null,
+              "note": "Avance en espèce pour commande future",
+              "created_at": "2025-01-15T10:30:00.000Z",
+              "tresorerie": {
+                "id": 253,
+                "date_operation": "2025-01-15T10:30:00.000Z",
+                "type_operation": "avance_espece",
+                "type_paiement": "credit",
+                "montant": 500.00,
+                "methode_paiement": "espece",
+                "note": "Avance en espèce pour commande future"
+              }
+            }
+          ],
+          "pagination": {
+            "current_page": 1,
+            "total_pages": 1,
+            "total_items": 1,
+            "items_per_page": 20
+          }
+        }
+      }
+    },
+    "get_paiements_non_affectes": {
+      "description": "Récupérer les paiements non affectés pour un client (pour affectation à des factures)",
+      "method": "GET",
+      "url": "http://127.0.0.1:4000/api/tresorerie/paiements-non-affectes/client/178/station/8?page=1&limit=50",
+      "response_example": {
+        "success": true,
+        "message": "Paiements non affectés récupérés avec succès",
+        "data": {
+          "client_id": 178,
+          "station_id": 8,
+          "paiements": [
+            {
+              "id": 253,
+              "date_operation": "2025-01-15T10:30:00.000Z",
+              "type_operation": "recette",
+              "type_paiement": "credit",
+              "montant": 500.00,
+              "methode_paiement": "espece",
+              "client_id": 178,
+              "document_id": null,
+              "note": "Avance en espèce pour commande future",
+              "statut": "actif"
+            }
+          ],
+          "pagination": {
+            "current_page": 1,
+            "total_pages": 1,
+            "total_items": 1,
+            "items_per_page": 50
+          },
+          "total_montant": "500.000"
+        }
+      },
+      "notes": {
+        "criteria": "Cette API retourne tous les paiements en espèce non affectés à une facture (document_id IS NULL) pour un client donné. Les critères de recherche sont : client_id, station_id, document_id IS NULL, type_operation IN ('recette', 'avance_espece'), methode_paiement='espece', type_paiement='credit', statut='actif'.",
+        "usage": "Ces paiements peuvent être utilisés pour payer des factures. Lorsqu'un paiement est affecté à une facture, mettre à jour document_id avec l'ID de la facture."
+      }
+    }
+  },
+  "curl_examples": {
+    "create_avance_espece": "curl -X POST http://127.0.0.1:4000/api/tresorerie/avances-espece \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"client_id\": 178,\n    \"montant\": 500.00,\n    \"note\": \"Avance en espèce pour commande future\",\n    \"solde_type\": \"secondaire\",\n    \"user_id\": 4,\n    \"station_id\": 8\n  }'",
+    "get_solde_avance_client": "curl -X GET http://127.0.0.1:4000/api/tresorerie/avances-espece/client/178/station/8",
+    "update_solde_avance_client": "curl -X PATCH http://127.0.0.1:4000/api/tresorerie/avances-espece/client/178/station/8 \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"solde_avance\": 750.00,\n    \"note_avance\": \"Note mise à jour\",\n    \"user_id\": 4\n  }'",
+    "get_historique_avances_client": "curl -X GET 'http://127.0.0.1:4000/api/tresorerie/avances-espece/client/178/station/8/historique?page=1&limit=20'",
+    "get_paiements_non_affectes": "curl -X GET 'http://127.0.0.1:4000/api/tresorerie/paiements-non-affectes/client/178/station/8?page=1&limit=50'"
+  },
+  "notes": {
+    "impact_tresorerie": "Lors de la création d'une avance en espèce :\n1. Une ligne est créée dans la table 'tresorerie' avec type_operation='recette' et type_paiement='credit'\n2. Le montant_espece et montant_total de la table 'solde_tresorerie' augmentent immédiatement\n3. Le statut est 'actif' et document_id est null (non affecté à une facture)\n4. Une entrée est créée dans 'historique_solde' avec solde_avant et solde_apres pour l'audit",
+    "impact_client": "Lors de la création d'une avance en espèce :\n1. Le solde_avance du client dans la table 'clients' (erp_client) augmente\n2. L'opération est enregistrée dans la table tresorerie (type_operation='avance_espece')\n3. Le solde devient négatif (crédit client) si le client ne devait rien auparavant",
+    "transaction": "Toutes les opérations (Tresorerie, SoldeTresorerie, clients.solde_avance, HistoriqueSolde) sont effectuées dans une transaction SQL unique pour garantir la cohérence des données",
+    "paiements_non_affectes": "Les avances en espèce apparaissent dans les paiements non affectés car :\n- type_operation='recette'\n- document_id IS NULL\n- methode_paiement='espece'\n- statut='actif'\nCes paiements peuvent être utilisés pour payer des factures en mettant à jour document_id avec l'ID de la facture"
+  }
+}
+

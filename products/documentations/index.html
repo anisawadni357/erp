@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation - Index</title>
+  <style>
+    :root{ --bg:#0f172a; --panel:#111827; --muted:#94a3b8; --accent:#22c55e; --link:#38bdf8 }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family:Segoe UI,Arial,sans-serif; background:#0b1220; color:#e5e7eb }
+    .layout{ display:grid; grid-template-columns:280px 1fr; height:100vh }
+    .sidebar{ background:linear-gradient(180deg,#0b1220,#0f172a 40%, #0b1220); border-right:1px solid #1f2937; padding:18px; overflow:auto }
+    .brand{ display:flex; align-items:center; gap:10px; margin-bottom:14px }
+    .brand .dot{ width:10px; height:10px; border-radius:50%; background:var(--accent) }
+    .brand h1{ font-size:16px; margin:0; color:#e2e8f0; letter-spacing:.3px }
+    .search{ position:relative; margin:10px 0 16px }
+    .search input{ width:100%; padding:10px 12px; border-radius:10px; border:1px solid #1f2937; background:#0b1220; color:#e5e7eb }
+    .group{ margin-top:16px }
+    .group-title{ font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:.1em; margin:14px 6px }
+    .nav{ display:flex; flex-direction:column; gap:6px }
+    .link{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; color:#cbd5e1; text-decoration:none; border:1px solid transparent; cursor:pointer }
+    .link:hover{ background:#0b1328; border-color:#1f2937; color:#fff }
+    .link.active{ background:#0b1a34; border-color:#1f2937; color:#fff }
+    .link .tag{ font-size:10px; color:#94a3b8; margin-left:auto; background:#0b1328; border:1px solid #1f2937; padding:2px 6px; border-radius:999px }
+    .content{ background:#0a0f1d; padding:0; overflow:hidden }
+    .toolbar{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid #1f2937; background:#0b1220 }
+    .btn{ border:1px solid #1f2937; background:#0b1328; color:#dbeafe; padding:8px 10px; border-radius:10px; cursor:pointer; font-size:12px }
+    .btn:hover{ background:#0b1a34 }
+    .iframe-wrap{ width:100%; height:calc(100vh - 50px) }
+    iframe{ width:100%; height:100%; border:0; background:#fff }
+    @media (max-width: 900px){ .layout{ grid-template-columns: 1fr } .sidebar{ height:auto } .iframe-wrap{ height: calc(100vh - 260px) } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="dot"></span><h1>Documentation ERP - Navigation</h1></div>
+      <div class="search">
+        <input id="search" type="text" placeholder="Rechercher (ex: categorie, prix, banque)…" />
+      </div>
+
+      <div class="group">
+        <div class="group-title">Paramètre</div>
+        <div class="nav" id="nav-params"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Client</div>
+        <div class="nav" id="nav-client"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Produits</div>
+        <div class="nav" id="nav-product"></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="toolbar">
+        <button class="btn" id="backBtn" title="Retour">⟵ Retour</button>
+        <button class="btn" id="openNew" title="Ouvrir dans un onglet">Ouvrir dans un onglet</button>
+        <span id="current" style="color:#94a3b8; font-size:12px; margin-left:8px"></span>
+      </div>
+      <div class="iframe-wrap">
+        <iframe id="docFrame" src="parametre/categories.html"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const links = [
+      // Paramètre docs
+      { id:'categories',  label:'Catégories', path:'parametre/categories.html',  group:'params', tags:['parametre','categorie'] },
+      { id:'unite',       label:'Unités',      path:'parametre/unite.html',       group:'params', tags:['parametre','unite','unités'] },
+      { id:'prix',        label:'Prix',        path:'parametre/prix.html',        group:'params', tags:['parametre','prix','tarif'] },
+      { id:'marque',      label:'Marques',     path:'parametre/marque.html',      group:'params', tags:['parametre','marque'] },
+      { id:'banque',      label:'Banques',     path:'parametre/banque.html',      group:'params', tags:['parametre','banque'] },
+      { id:'projects',    label:'Projects',    path:'parametre/projects.html',    group:'params', tags:['parametre','projet'] },
+      { id:'taxe',        label:'Taxes',       path:'parametre/taxe.html',        group:'params', tags:['parametre','taxe'] },
+      { id:'tva',         label:'TVA',         path:'parametre/tva.html',         group:'params', tags:['parametre','tva'] },
+      { id:'files',       label:'Upload Fichiers', path:'files/file.html',        group:'params', tags:['files','upload','images'] },
+      // Client docs
+      { id:'users',       label:'Users (Client)',    path:'parametre/users.html',    group:'client', tags:['client','users','utilisateur'] },
+      { id:'stations',    label:'Stations (Client)', path:'parametre/stations.html', group:'client', tags:['client','stations','station'] },
+      { id:'module-client', label:'Module Client (API)', path:'module-client/clients.html', group:'client', tags:['client','module-client','api','clients'] },
+      // Product docs
+      { id:'module-product', label:'Module Produits (API)', path:'module-product/products.html', group:'product', tags:['product','module-product','api','produits'] },
+    ];
+
+    const navParams = document.getElementById('nav-params');
+    const navClient = document.getElementById('nav-client');
+    const navProduct = document.getElementById('nav-product');
+    const search = document.getElementById('search');
+    const frame = document.getElementById('docFrame');
+    const current = document.getElementById('current');
+    const backBtn = document.getElementById('backBtn');
+    const openNew = document.getElementById('openNew');
+
+    let historyStack = [];
+    let activeId = 'categories';
+
+    function render(list){
+      navParams.innerHTML = '';
+      navClient.innerHTML = '';
+      navProduct.innerHTML = '';
+      list.forEach(l => {
+        const a = document.createElement('a');
+        a.className = 'link' + (l.id === activeId ? ' active' : '');
+        a.textContent = l.label;
+        const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = l.id;
+        a.appendChild(tag);
+        a.href = '#';
+        a.onclick = (e)=>{ e.preventDefault(); open(l.id, true); };
+        if(l.group === 'params') navParams.appendChild(a);
+        else if(l.group === 'client') navClient.appendChild(a);
+        else if(l.group === 'product') navProduct.appendChild(a);
+      });
+    }
+
+    function open(id, push){
+      const item = links.find(x => x.id === id);
+      if(!item) return;
+      if(push && frame.src) historyStack.push(frame.src);
+      activeId = id;
+      frame.src = item.path;
+      current.textContent = 'Affiché: ' + item.label + ' — ' + item.path;
+      render(filtered());
+    }
+
+    function filtered(){
+      const q = (search.value || '').toLowerCase().trim();
+      if(!q) return links;
+      return links.filter(l =>
+        l.label.toLowerCase().includes(q) ||
+        l.id.toLowerCase().includes(q) ||
+        (l.tags||[]).some(t => t.includes(q))
+      );
+    }
+
+    search.addEventListener('input', () => render(filtered()));
+    backBtn.addEventListener('click', () => { const last = historyStack.pop(); if(last) frame.src = last; });
+    openNew.addEventListener('click', () => { const item = links.find(x => x.id === activeId); if(item) window.open(item.path, '_blank'); });
+
+    // initial render
+    render(links);
+    open('categories', false);
+  </script>
+</body>
+</html>

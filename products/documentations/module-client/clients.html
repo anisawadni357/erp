@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation API - Clients</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .section { background: white; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .section-header { background: #f8f9fa; padding: 20px; border-bottom: 1px solid #e9ecef; }
+        .section-header h2 { color: #495057; font-size: 1.8em; }
+        .section-content { padding: 30px; }
+        .endpoint { background: #f8f9fa; border-left: 4px solid #007bff; padding: 20px; margin-bottom: 20px; border-radius: 0 5px 5px 0; }
+        .method { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em; margin-right: 10px; }
+        .get { background: #28a745; color: white; }
+        .post { background: #007bff; color: white; }
+        .put { background: #ffc107; color: black; }
+        .patch { background: #6b7280; color: white; }
+        .url { font-family: 'Courier New', monospace; background: #e9ecef; padding: 10px; border-radius: 5px; margin: 10px 0; word-break: break-all; }
+        .description { margin: 15px 0; color: #6c757d; }
+        .params { margin: 15px 0; }
+        .param { display: flex; margin-bottom: 10px; padding: 10px; background: white; border-radius: 5px; border: 1px solid #e9ecef; }
+        .param-name { font-weight: bold; min-width: 140px; color: #007bff; }
+        .param-type { min-width: 120px; color: #6c757d; font-style: italic; }
+        .param-desc { flex: 1; }
+        .example { background: #2d3748; color: #e2e8f0; padding: 20px; border-radius: 5px; margin: 15px 0; overflow-x: auto; }
+        .example pre { margin: 0; }
+        .response { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 15px; margin: 15px 0; }
+        .response-header { font-weight: bold; color: #495057; margin-bottom: 10px; }
+        .status-code { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; margin-right: 10px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .toc { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .toc h3 { color: #495057; margin-bottom: 15px; }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 8px; }
+        .toc a { color: #007bff; text-decoration: none; padding: 5px 10px; border-radius: 5px; display: block; transition: background-color 0.3s; }
+        .toc a:hover { background-color: #e9ecef; }
+        .info-box { background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 5px; padding: 15px; margin: 20px 0; }
+        .info-box h4 { color: #0c5460; margin-bottom: 10px; }
+        .info-box p { color: #0c5460; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👤 API Clients</h1>
+            <p>Service Module-Client - Gestion des Clients, Téléphones, Adresses et Archivage</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table des Matières</h3>
+            <ul>
+                <li><a href="#overview">Vue d'ensemble</a></li>
+                <li><a href="#endpoints">Endpoints</a></li>
+                <li><a href="#models">Modèles de Données</a></li>
+                <li><a href="#constraints">Contraintes & Validation</a></li>
+                <li><a href="#examples">Exemples d'Utilisation</a></li>
+                <li><a href="#errors">Gestion des Erreurs</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="overview">
+            <div class="section-header"><h2>🔍 Vue d'ensemble</h2></div>
+            <div class="section-content">
+                <p>API de gestion des clients. Création, mise à jour, pagination, archivage, téléphones et adresses.</p>
+                <h3>Base URL</h3>
+                <div class="url">http://192.168.1.14:4000/api/clients</div>
+            </div>
+        </div>
+
+        <div class="section" id="endpoints">
+            <div class="section-header"><h2>🚀 Endpoints</h2></div>
+            <div class="section-content">
+                <div class="endpoint">
+                    <h3><span class="method post">POST</span> Créer un client</h3>
+                    <div class="url">POST /api/clients</div>
+                    <div class="description">Crée un client, et optionnellement des téléphones, adresses et informations supplémentaires.</div>
+                    <div class="example"><pre>{
+  "type":"Individuel",
+  "civilite":"Homme",
+  "nom_prenom":"John Doe",
+  "station_id":1,
+  "user_id":1,
+  "identifiant_unique":"CLI-0001",
+  "email":"john@example.com",
+  "telephones":[{"type":"mobile","num_tel":"0612345678","code_pays":"+212"}],
+  "adresses":[{"type":"adresse_fac","pays":"MA","region":"Casa","code_postal":"20000","adresse":"Av. X"}]
+}</pre></div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Lister clients actifs</h3>
+                    <div class="url">GET /api/clients?page=1&limit=10</div>
+                    <div class="description">Retourne les clients avec <code>is_archive=false</code> et leurs numéros de téléphone.</div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Lister par station (actifs)</h3>
+                    <div class="url">GET /api/clients/station/:station_id?page=1&limit=10</div>
+                    <div class="description">Filtre par <code>station_id</code> et <code>is_archive=false</code>. Inclut les téléphones.</div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Lister par station (archivés)</h3>
+                    <div class="url">GET /api/clients/station/:station_id/archive?page=1&limit=10</div>
+                    <div class="description">Filtre par <code>station_id</code> et <code>is_archive=true</code>. Inclut les téléphones.</div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Détails client</h3>
+                    <div class="url">GET /api/clients/:id</div>
+                    <div class="description">Retourne un client avec téléphones et adresses.</div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method put">PUT</span> Mettre à jour client</h3>
+                    <div class="url">PUT /api/clients/:id</div>
+                    <div class="description">Met à jour client (sans toucher <code>station_id</code>/<code>user_id</code>). Si <code>telephones</code>/<code>adresses</code> fournis → remplacement complet en transaction</div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method patch">PATCH</span> Archiver / désarchiver</h3>
+                    <div class="url">PATCH /api/clients/:id/archive</div>
+                    <div class="description">Modifie <code>is_archive</code>. Body: <code>{ "is_archive": true|false }</code></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="models">
+            <div class="section-header"><h2>📊 Modèles de Données</h2></div>
+            <div class="section-content">
+                <h3>Client</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">type</div><div class="param-type">Enum</div><div class="param-desc">Individuel | Professionnel (requis)</div></div>
+                    <div class="param"><div class="param-name">civilite</div><div class="param-type">Enum</div><div class="param-desc">Homme | Femme (requis)</div></div>
+                    <div class="param"><div class="param-name">nom_prenom</div><div class="param-type">String(255)</div><div class="param-desc">Requis, non vide</div></div>
+                    <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">Requis (non modifiable via PUT)</div></div>
+                    <div class="param"><div class="param-name">user_id</div><div class="param-type">Integer</div><div class="param-desc">Requis (non modifiable via PUT)</div></div>
+                    <div class="param"><div class="param-name">email</div><div class="param-type">String(255)?</div><div class="param-desc">Optionnel, format email si présent</div></div>
+                    <div class="param"><div class="param-name">identifiant_unique</div><div class="param-type">String(300)?</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">is_archive</div><div class="param-type">Boolean</div><div class="param-desc">Defaut: false</div></div>
+                </div>
+
+                <h3>TéléphoneClient</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">type</div><div class="param-type">Enum</div><div class="param-desc">fixe | mobile | whatsapp (requis)</div></div>
+                    <div class="param"><div class="param-name">num_tel</div><div class="param-type">String(30)</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">code_pays</div><div class="param-type">String(10)?</div><div class="param-desc">Optionnel</div></div>
+                </div>
+
+                <h3>AddressClient</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">type</div><div class="param-type">Enum</div><div class="param-desc">adresse_fac | adresse_li (requis)</div></div>
+                    <div class="param"><div class="param-name">pays</div><div class="param-type">String(100)?</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">region</div><div class="param-type">String(100)?</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">code_postal</div><div class="param-type">String(20)?</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">adresse</div><div class="param-type">Text</div><div class="param-desc">Requis</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="constraints">
+            <div class="section-header"><h2>✅ Contraintes & Validation</h2></div>
+            <div class="section-content">
+                <ul>
+                    <li>Champs requis (create): type, civilite, nom_prenom, station_id, user_id</li>
+                    <li>Email: format valide si présent; chaînes vides → null</li>
+                    <li>identifiant_unique: ≤ 300; chaînes vides → null</li>
+                    <li>telephones[] (optionnel): chaque item doit respecter type, num_tel (1..30), code_pays ≤ 10</li>
+                    <li>adresses[] (optionnel): type requis; adresse requis; pays/region/code_postal ≤ 100/100/20</li>
+                    <li>information (optionnel): encours_atorise (1..255), prix_id int, type_date enum, nb_date int</li>
+                    <li>PUT: user_id/station_id ignorés; si telephones/adresses fournis → remplacement complet en transaction</li>
+                    <li>Filtres: listes actives is_archive=false; archivées is_archive=true</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="examples">
+            <div class="section-header"><h2>💡 Exemples</h2></div>
+            <div class="section-content">
+                <div class="example"><pre># Via Gateway
+POST http://192.168.1.14:4000/api/clients
+Content-Type: application/json
+
+{ "type":"Individuel","civilite":"Homme","nom_prenom":"John","station_id":1,"user_id":1 }</pre></div>
+            </div>
+        </div>
+
+        <div class="section" id="errors">
+            <div class="section-header"><h2>❌ Gestion des Erreurs</h2></div>
+            <div class="section-content">
+                <div class="response"><div class="response-header"><span class="status-code error">400 Bad Request</span> Validation</div><pre>{ "message":"Validation échouée", "errors":["nom_prenom invalide", "telephone.num_tel invalide"] }</pre></div>
+                <div class="response"><div class="response-header"><span class="status-code error">404 Not Found</span> Client introuvable</div><pre>{ "message":"Client introuvable" }</pre></div>
+                <div class="response"><div class="response-header"><span class="status-code error">500 Internal Server Error</span> Erreur serveur</div><pre>{ "message":"Erreur serveur", "error":"..." }</pre></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

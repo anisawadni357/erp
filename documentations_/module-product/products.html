@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation API - Produits</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .section { background: white; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .section-header { background: #f8f9fa; padding: 20px; border-bottom: 1px solid #e9ecef; }
+        .section-header h2 { color: #495057; font-size: 1.8em; }
+        .section-content { padding: 30px; }
+        .endpoint { background: #f8f9fa; border-left: 4px solid #007bff; padding: 20px; margin-bottom: 20px; border-radius: 0 5px 5px 0; }
+        .method { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em; margin-right: 10px; }
+        .get { background: #28a745; color: white; }
+        .post { background: #007bff; color: white; }
+        .put { background: #ffc107; color: black; }
+        .patch { background: #6b7280; color: white; }
+        .url { font-family: 'Courier New', monospace; background: #e9ecef; padding: 10px; border-radius: 5px; margin: 10px 0; word-break: break-all; }
+        .description { margin: 15px 0; color: #6c757d; }
+        .params { margin: 15px 0; }
+        .param { display: flex; margin-bottom: 10px; padding: 10px; background: white; border-radius: 5px; border: 1px solid #e9ecef; }
+        .param-name { font-weight: bold; min-width: 140px; color: #007bff; }
+        .param-type { min-width: 120px; color: #6c757d; font-style: italic; }
+        .param-desc { flex: 1; }
+        .example { background: #2d3748; color: #e2e8f0; padding: 20px; border-radius: 5px; margin: 15px 0; overflow-x: auto; }
+        .example pre { margin: 0; }
+        .response { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 15px; margin: 15px 0; }
+        .response-header { font-weight: bold; color: #495057; margin-bottom: 10px; }
+        .status-code { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; margin-right: 10px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .toc { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .toc h3 { color: #495057; margin-bottom: 15px; }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 8px; }
+        .toc a { color: #007bff; text-decoration: none; padding: 5px 10px; border-radius: 5px; display: block; transition: background-color 0.3s; }
+        .toc a:hover { background-color: #e9ecef; }
+        .info-box { background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 5px; padding: 15px; margin: 20px 0; }
+        .info-box h4 { color: #0c5460; margin-bottom: 10px; }
+        .info-box p { color: #0c5460; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 API Produits</h1>
+            <p>Service Module-Product - Gestion des Produits, Listes de Prix et Informations Logistiques</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table des Matières</h3>
+            <ul>
+                <li><a href="#overview">Vue d'ensemble</a></li>
+                <li><a href="#endpoints">Endpoints</a></li>
+                <li><a href="#enrichment">Enrichissement des Paramètres</a></li>
+                <li><a href="#models">Modèles de Données</a></li>
+                <li><a href="#constraints">Contraintes & Validation</a></li>
+                <li><a href="#examples">Exemples d'Utilisation</a></li>
+                <li><a href="#errors">Gestion des Erreurs</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="overview">
+            <div class="section-header"><h2>🔍 Vue d'ensemble</h2></div>
+            <div class="section-content">
+                <p>API de gestion des produits. Création, mise à jour, pagination, archivage, listes de prix et informations logistiques.</p>
+                
+                <div class="info-box">
+                    <h4>🔄 Enrichissement Automatique des Paramètres</h4>
+                    <p>Les méthodes GET enrichissent automatiquement les produits avec les données complètes des paramètres (unité, catégorie, marque, taxe, TVA) en appelant le service paramètre.</p>
+                </div>
+                
+                <h3>Base URL</h3>
+                <div class="url">http://192.168.1.13:3004/api/products</div>
+                
+                <h3>Service Paramètre</h3>
+                <div class="url">http://192.168.1.13:4000/api/settings/</div>
+            </div>
+        </div>
+
+        <div class="section" id="endpoints">
+            <div class="section-header"><h2>🚀 Endpoints</h2></div>
+            <div class="section-content">
+                <div class="endpoint">
+                    <h3><span class="method post">POST</span> Créer un produit</h3>
+                    <div class="url">POST /api/products</div>
+                    <div class="description">Crée un produit, et optionnellement des listes de prix, informations logistiques et taxes multiples.</div>
+                    <div class="example"><pre>{
+  "type": "matériel",
+  "nom": "Ordinateur portable Dell Inspiron 15",
+  "tva_id": 1,
+  "taxe_id": 1,
+  "prix_unitaires": 899.99,
+  "image": "https://example.com/images/dell-inspiron-15.jpg",
+  "marque_id": 1,
+  "categories_id": 1,
+  "unite_id": 1,
+  "ref_interne": "ORD-DELL-001",
+  "ref_fabricant": "DELL-INSP-15-2024",
+  "description": "Ordinateur portable Dell Inspiron 15 pouces avec processeur Intel i5, 8GB RAM, 256GB SSD.",
+  "station_id": 1,
+  "client_id": 2,
+  "autoriser_vente_stock_vide": false,
+  "result_ht": 899.99,
+  "result_ttc": 1070.99,
+  "produit_avec_numero_serie": true,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Eco-Contribution",
+      "label": "Eco-Taxe",
+      "valeur": 5.50,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_avant_tva": true,
+      "applique_apres_tva": false,
+      "taxe_applique_sur_produits": true,
+      "type": "+",
+      "applique_sur_product": true,
+      "statut": true
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Remise Promotionnelle",
+      "valeur": 10.00,
+      "valeur_pourcentage": true,
+      "type": "-"
+    }
+  ],
+  "liste_prix": [
+    {
+      "prix_id": 1,
+      "bascul_calcul": "prix_public",
+      "regles": "fixe",
+      "montant": 50.00,
+      "result_ttc": 949.99,
+      "result_ht": 899.99,
+      "client_id": 1,
+      "station_id": 1
+    },
+    {
+      "prix_id": 2,
+      "bascul_calcul": "arbitraires",
+      "regles": "pourcentage",
+      "montant": 10.00,
+      "result_ttc": 989.99,
+      "result_ht": 939.99,
+      "client_id": 2,
+      "station_id": 1
+    }
+  ],
+  "information_logistique": [
+    {
+      "entrepot_id": 1,
+      "minimum": 5,
+      "maximum": 100,
+      "is_active_alert": true,
+      "client_id": 1,
+      "station_id": 1
+    },
+    {
+      "entrepot_id": 2,
+      "minimum": 2,
+      "maximum": 50,
+      "is_active_alert": false,
+      "client_id": 1,
+      "station_id": 1
+    }
+  ]
+}</pre></div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Lister produits par station</h3>
+                    <div class="url">GET /api/products/station/:station_id?page=1&limit=10&is_archive=false</div>
+                    <div class="description">Retourne les produits avec filtrage par station et statut d'archivage. Inclut les listes de prix, informations logistiques et taxes.</div>
+                    <div class="params">
+                        <h4>Paramètres de l'URL</h4>
+                        <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">ID de la station (obligatoire)</div></div>
+                    </div>
+                    <div class="params">
+                        <h4>Paramètres de requête</h4>
+                        <div class="param"><div class="param-name">page</div><div class="param-type">Integer</div><div class="param-desc">Numéro de page (défaut: 1)</div></div>
+                        <div class="param"><div class="param-name">limit</div><div class="param-type">Integer</div><div class="param-desc">Nombre d'éléments par page (défaut: 10)</div></div>
+                        <div class="param"><div class="param-name">is_archive</div><div class="param-type">Boolean</div><div class="param-desc">Filtrer par statut d'archivage (défaut: false)</div></div>
+                    </div>
+                    <div class="response">
+                        <div class="response-header">
+                            <span class="status-code success">200 OK</span>
+                            Réponse avec produits enrichis
+                        </div>
+                        <pre>{
+  "data": [
+    {
+      "id": 1,
+      "nom": "Ordinateur portable Dell",
+      "unite_id": 1,
+      "categories_id": 2,
+      "marque_id": 3,
+      "taxe_id": 1,
+      "tva_id": 2,
+      "station_id": 1,
+      "autoriser_vente_stock_vide": false,
+      "unite": {
+        "id": 1,
+        "libelle": "Pièce",
+        "station_id": 1,
+        "user_id": 1
+      },
+      "categorie": {
+        "id": 2,
+        "libelle": "Électronique",
+        "station_id": 1,
+        "user_id": 1
+      },
+      "marque": {
+        "id": 3,
+        "libelle": "Dell",
+        "station_id": 1,
+        "user_id": 1
+      },
+      "taxe": {
+        "id": 1,
+        "nom": "Taxe Eco",
+        "valeur": 5.00,
+        "station_id": 1
+      },
+      "tva": {
+        "id": 2,
+        "valeur": 19.00,
+        "type": "pourcentage",
+        "station_id": 1
+      },
+      "liste_prix": [...],
+      "informations_logistique": [...],
+      "taxes": [...]
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 25,
+    "pages": 3,
+    "nb_total_pages": 3
+  }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Détails produit</h3>
+                    <div class="url">GET /api/products/:id</div>
+                    <div class="description">Retourne un produit avec ses listes de prix, informations logistiques et taxes.</div>
+                    <div class="params">
+                        <h4>Paramètres de l'URL</h4>
+                        <div class="param"><div class="param-name">id</div><div class="param-type">Integer</div><div class="param-desc">ID du produit (obligatoire)</div></div>
+                    </div>
+                    <div class="response">
+                        <div class="response-header">
+                            <span class="status-code success">200 OK</span>
+                            Produit enrichi
+                        </div>
+                        <pre>{
+  "id": 1,
+  "nom": "Ordinateur portable Dell",
+  "unite_id": 1,
+  "categories_id": 2,
+  "marque_id": 3,
+  "taxe_id": 1,
+  "tva_id": 2,
+  "station_id": 1,
+  "autoriser_vente_stock_vide": false,
+  "result_ht": 899.99,
+  "result_ttc": 1070.99,
+  "produit_avec_numero_serie": true,
+  "unite": {
+    "id": 1,
+    "libelle": "Pièce",
+    "station_id": 1,
+    "user_id": 1
+  },
+  "categorie": {
+    "id": 2,
+    "libelle": "Électronique",
+    "station_id": 1,
+    "user_id": 1
+  },
+  "marque": {
+    "id": 3,
+    "libelle": "Dell",
+    "station_id": 1,
+    "user_id": 1
+  },
+  "taxe": {
+    "id": 1,
+    "nom": "Taxe Eco",
+    "valeur": 5.00,
+    "station_id": 1
+  },
+  "tva": {
+    "id": 2,
+    "valeur": 19.00,
+    "type": "pourcentage",
+    "station_id": 1
+  },
+  "liste_prix": [...],
+  "informations_logistique": [...],
+  "taxes": [...]
+}</pre>
+                    </div>
+                    <div class="response">
+                        <div class="response-header">
+                            <span class="status-code error">404 Not Found</span>
+                            Produit introuvable
+                        </div>
+                        <pre>{
+  "message": "Produit introuvable"
+}</pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method put">PUT</span> Mettre à jour produit</h3>
+                    <div class="url">PUT /api/products/:id</div>
+                    <div class="description">Met à jour produit. Si <code>liste_prix</code>/<code>information_logistique</code>/<code>taxes</code> fournis → remplacement complet en transaction. Retourne le produit enrichi.</div>
+                    <div class="params">
+                        <h4>Paramètres de l'URL</h4>
+                        <div class="param"><div class="param-name">id</div><div class="param-type">Integer</div><div class="param-desc">ID du produit (obligatoire)</div></div>
+                    </div>
+                    <div class="response">
+                        <div class="response-header">
+                            <span class="status-code success">200 OK</span>
+                            Produit mis à jour et enrichi
+                        </div>
+                        <pre>{
+  "message": "Produit mis à jour avec succès",
+  "product": {
+    "id": 1,
+    "nom": "Ordinateur portable Dell - Mise à jour",
+    "unite_id": 1,
+    "categories_id": 2,
+    "marque_id": 3,
+    "taxe_id": 1,
+    "tva_id": 2,
+    "station_id": 1,
+    "autoriser_vente_stock_vide": true,
+    "result_ht": 799.99,
+    "result_ttc": 951.99,
+    "produit_avec_numero_serie": false,
+    "unite": {
+      "id": 1,
+      "libelle": "Pièce",
+      "station_id": 1,
+      "user_id": 1
+    },
+    "categorie": {
+      "id": 2,
+      "libelle": "Électronique",
+      "station_id": 1,
+      "user_id": 1
+    },
+    "marque": {
+      "id": 3,
+      "libelle": "Dell",
+      "station_id": 1,
+      "user_id": 1
+    },
+    "taxe": {
+      "id": 1,
+      "nom": "Taxe Eco",
+      "valeur": 5.00,
+      "station_id": 1
+    },
+    "tva": {
+      "id": 2,
+      "valeur": 19.00,
+      "type": "pourcentage",
+      "station_id": 1
+    },
+    "liste_prix": [...],
+    "informations_logistique": [...],
+    "taxes": [...]
+  }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method patch">PATCH</span> Archiver / désarchiver</h3>
+                    <div class="url">PATCH /api/products/:id/archive</div>
+                    <div class="description">Modifie <code>is_archive</code>. Body: <code>{ "is_archive": true|false }</code>. Retourne le produit enrichi avec taxes.</div>
+                    <div class="params">
+                        <h4>Paramètres de l'URL</h4>
+                        <div class="param"><div class="param-name">id</div><div class="param-type">Integer</div><div class="param-desc">ID du produit (obligatoire)</div></div>
+                    </div>
+                    <div class="response">
+                        <div class="response-header">
+                            <span class="status-code success">200 OK</span>
+                            Statut archive mis à jour
+                        </div>
+                        <pre>{
+  "message": "Statut archive mis à jour avec succès",
+  "product": {
+    "id": 1,
+    "nom": "Ordinateur portable Dell",
+    "is_archive": true,
+    "unite": {...},
+    "categorie": {...},
+    "marque": {...},
+    "taxe": {...},
+    "tva": {...},
+    "liste_prix": [...],
+    "informations_logistique": [...],
+    "taxes": [...]
+  }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method post">POST</span> Création multiple de produits</h3>
+                    <div class="url">POST /api/products/bulk</div>
+                    <div class="description">Crée plusieurs produits en une seule requête, de manière atomique (transaction). Chaque item doit contenir <code>type</code>, <code>nom</code>, <code>station_id</code>, <code>client_id</code>. Champs optionnels: <code>prix_unitaires</code>, <code>ref_interne</code>, <code>description</code>.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="enrichment">
+            <div class="section-header"><h2>🔄 Enrichissement des Paramètres</h2></div>
+            <div class="section-content">
+                <p>Les méthodes GET enrichissent automatiquement les produits avec les données complètes des paramètres en appelant le service paramètre.</p>
+                
+                <h3>Paramètres Enrichis</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">unite</div><div class="param-type">Object</div><div class="param-desc">Données complètes de l'unité (libelle, station_id, user_id)</div></div>
+                    <div class="param"><div class="param-name">categorie</div><div class="param-type">Object</div><div class="param-desc">Données complètes de la catégorie (libelle, station_id, user_id)</div></div>
+                    <div class="param"><div class="param-name">marque</div><div class="param-type">Object</div><div class="param-desc">Données complètes de la marque (libelle, station_id, user_id)</div></div>
+                    <div class="param"><div class="param-name">taxe</div><div class="param-type">Object</div><div class="param-desc">Données complètes de la taxe (nom, valeur, station_id)</div></div>
+                    <div class="param"><div class="param-name">tva</div><div class="param-type">Object</div><div class="param-desc">Données complètes de la TVA (valeur, type, station_id)</div></div>
+                </div>
+
+                <h3>APIs Appelées</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">Unité</div><div class="param-type">GET</div><div class="param-desc">/api/settings/unite/id/:id</div></div>
+                    <div class="param"><div class="param-name">Catégorie</div><div class="param-type">GET</div><div class="param-desc">/api/settings/categorie/id/:id</div></div>
+                    <div class="param"><div class="param-name">Marque</div><div class="param-type">GET</div><div class="param-desc">/api/settings/marque/id/:id</div></div>
+                    <div class="param"><div class="param-name">Taxe</div><div class="param-type">GET</div><div class="param-desc">/api/settings/taxe/id/:station_id/:id</div></div>
+                    <div class="param"><div class="param-name">TVA</div><div class="param-type">GET</div><div class="param-desc">/api/settings/tva/id/:station_id/:id</div></div>
+                </div>
+
+                <div class="info-box">
+                    <h4>⚡ Performance</h4>
+                    <p>Les appels API sont faits en parallèle avec Promise.all() pour optimiser les performances. Timeout de 5 secondes par appel.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>🛡️ Gestion d'Erreurs</h4>
+                    <p>Si un paramètre n'est pas trouvé ou si le service paramètre est indisponible, la valeur sera null. Les erreurs sont loggées en warning.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="models">
+            <div class="section-header"><h2>📊 Modèles de Données</h2></div>
+            <div class="section-content">
+                <h3>Product</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">type</div><div class="param-type">Enum</div><div class="param-desc">matériel | service (requis)</div></div>
+                    <div class="param"><div class="param-name">nom</div><div class="param-type">String(255)</div><div class="param-desc">Requis, non vide</div></div>
+                    <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">client_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">prix_unitaires</div><div class="param-type">Decimal(10,2)</div><div class="param-desc">Optionnel, nombre positif</div></div>
+                    <div class="param"><div class="param-name">tva_id</div><div class="param-type">Integer</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">taxe_id</div><div class="param-type">Integer</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">marque_id</div><div class="param-type">Integer</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">categories_id</div><div class="param-type">Integer</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">unite_id</div><div class="param-type">Integer</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">ref_interne</div><div class="param-type">String(100)</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">ref_fabricant</div><div class="param-type">String(100)</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">image</div><div class="param-type">String(500)</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">description</div><div class="param-type">Text</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">is_archive</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: false</div></div>
+                    <div class="param"><div class="param-name">autoriser_vente_stock_vide</div><div class="param-type">Boolean</div><div class="param-desc">Autoriser la vente lorsque le stock est vide. Défaut: false</div></div>
+                    <div class="param"><div class="param-name">result_ht</div><div class="param-type">Decimal(15,2)</div><div class="param-desc">Montant HT. Optionnel, défaut: 0.00</div></div>
+                    <div class="param"><div class="param-name">result_ttc</div><div class="param-type">Decimal(15,2)</div><div class="param-desc">Montant TTC. Optionnel, défaut: 0.00</div></div>
+                    <div class="param"><div class="param-name">produit_avec_numero_serie</div><div class="param-type">Boolean</div><div class="param-desc">Produit avec numéro de série. Défaut: false</div></div>
+                </div>
+
+                <h3>ListePrixProduct</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">prix_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">bascul_calcul</div><div class="param-type">Enum</div><div class="param-desc">prix_public | arbitraires (requis)</div></div>
+                    <div class="param"><div class="param-name">regles</div><div class="param-type">Enum</div><div class="param-desc">fixe | pourcentage (requis)</div></div>
+                    <div class="param"><div class="param-name">montant</div><div class="param-type">Decimal(10,2)</div><div class="param-desc">Requis, nombre positif</div></div>
+                    <div class="param"><div class="param-name">result_ttc</div><div class="param-type">Decimal(10,2)</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">result_ht</div><div class="param-type">Decimal(10,2)</div><div class="param-desc">Optionnel</div></div>
+                    <div class="param"><div class="param-name">client_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                </div>
+
+                <h3>InformationLogistique</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">entrepot_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">minimum</div><div class="param-type">Integer</div><div class="param-desc">Optionnel, entier positif</div></div>
+                    <div class="param"><div class="param-name">maximum</div><div class="param-type">Integer</div><div class="param-desc">Optionnel, entier positif</div></div>
+                    <div class="param"><div class="param-name">is_active_alert</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: false</div></div>
+                    <div class="param"><div class="param-name">client_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                </div>
+
+                <h3>Taxes</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">client_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">Requis</div></div>
+                    <div class="param"><div class="param-name">taxes_id</div><div class="param-type">Integer</div><div class="param-desc">Optionnel, référence à une autre taxe</div></div>
+                    <div class="param"><div class="param-name">nom</div><div class="param-type">String(350)</div><div class="param-desc">Optionnel, nom de la taxe</div></div>
+                    <div class="param"><div class="param-name">label</div><div class="param-type">String(350)</div><div class="param-desc">Optionnel, label de la taxe</div></div>
+                    <div class="param"><div class="param-name">valeur</div><div class="param-type">Double</div><div class="param-desc">Optionnel, valeur de la taxe (nombre positif)</div></div>
+                    <div class="param"><div class="param-name">valeur_fixe</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: true</div></div>
+                    <div class="param"><div class="param-name">valeur_pourcentage</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: false</div></div>
+                    <div class="param"><div class="param-name">applique_avant_tva</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: true</div></div>
+                    <div class="param"><div class="param-name">applique_apres_tva</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: false</div></div>
+                    <div class="param"><div class="param-name">taxe_applique_sur_produits</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: true</div></div>
+                    <div class="param"><div class="param-name">type</div><div class="param-type">String</div><div class="param-desc">Optionnel, "+" ou "-" (ajout ou soustraction)</div></div>
+                    <div class="param"><div class="param-name">applique_sur_product</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: false</div></div>
+                    <div class="param"><div class="param-name">statut</div><div class="param-type">Boolean</div><div class="param-desc">Défaut: true</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="constraints">
+            <div class="section-header"><h2>✅ Contraintes & Validation</h2></div>
+            <div class="section-content">
+                <h3>Validation des Données</h3>
+                <ul>
+                    <li>Champs requis (create): type, nom, station_id, client_id</li>
+                    <li>type: "matériel" ou "service"</li>
+                    <li>nom: 1-255 caractères, non vide</li>
+                    <li>station_id, client_id: entiers positifs requis</li>
+                    <li>prix_unitaires: nombre positif si présent</li>
+                    <li>tva_id, taxe_id, marque_id, categories_id, unite_id: entiers positifs si présents</li>
+                    <li>ref_interne, ref_fabricant: max 100 caractères</li>
+                    <li>image: max 500 caractères</li>
+                    <li>autoriser_vente_stock_vide: booléen (défaut: false)</li>
+                    <li>result_ht: nombre positif si présent (défaut: 0.00)</li>
+                    <li>result_ttc: nombre positif si présent (défaut: 0.00)</li>
+                    <li>produit_avec_numero_serie: booléen (défaut: false)</li>
+                    <li>liste_prix[] (optionnel): chaque item doit respecter prix_id, bascul_calcul, regles, montant, client_id, station_id</li>
+                    <li>information_logistique[] (optionnel): entrepot_id requis, minimum/maximum entiers positifs, client_id/station_id requis</li>
+                    <li>taxes[] (optionnel): client_id et station_id requis pour chaque taxe, type doit être "+" ou "-" si présent, valeur nombre positif si présent</li>
+                    <li>PUT: si liste_prix/information_logistique/taxes fournis → remplacement complet en transaction</li>
+                    <li>Filtres: listes actives is_archive=false; archivées is_archive=true</li>
+                </ul>
+
+                <h3>Enrichissement des Paramètres</h3>
+                <ul>
+                    <li>✅ <strong>Automatique</strong> : Tous les GET enrichissent automatiquement les paramètres</li>
+                    <li>🔄 <strong>Appels API</strong> : 5 appels maximum par produit (unite, categorie, marque, taxe, tva)</li>
+                    <li>⚡ <strong>Performance</strong> : Appels en parallèle avec Promise.all()</li>
+                    <li>⏱️ <strong>Timeout</strong> : 5 secondes par appel API</li>
+                    <li>🛡️ <strong>Fallback</strong> : null si paramètre non trouvé ou service indisponible</li>
+                    <li>📝 <strong>Logs</strong> : Erreurs loggées en warning, pas en erreur</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="examples">
+            <div class="section-header"><h2>💡 Exemples</h2></div>
+            <div class="section-content">
+                <div class="example"><pre># Créer un produit complet avec relations et taxes
+POST http://192.168.1.13:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Ordinateur portable Dell Inspiron 15",
+  "tva_id": 1,
+  "taxe_id": 1,
+  "prix_unitaires": 899.99,
+  "image": "https://example.com/images/dell-inspiron-15.jpg",
+  "marque_id": 1,
+  "categories_id": 1,
+  "unite_id": 1,
+  "ref_interne": "ORD-DELL-001",
+  "ref_fabricant": "DELL-INSP-15-2024",
+  "description": "Ordinateur portable Dell Inspiron 15 pouces avec processeur Intel i5, 8GB RAM, 256GB SSD.",
+  "station_id": 1,
+  "client_id": 2,
+  "autoriser_vente_stock_vide": false,
+  "result_ht": 899.99,
+  "result_ttc": 1070.99,
+  "produit_avec_numero_serie": true,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Eco-Contribution",
+      "label": "Eco-Taxe",
+      "valeur": 5.50,
+      "valeur_fixe": true,
+      "type": "+"
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Remise Promotionnelle",
+      "valeur": 10.00,
+      "valeur_pourcentage": true,
+      "type": "-"
+    }
+  ],
+  "liste_prix": [
+    {
+      "prix_id": 1,
+      "bascul_calcul": "prix_public",
+      "regles": "fixe",
+      "montant": 50.00,
+      "result_ttc": 949.99,
+      "result_ht": 899.99,
+      "client_id": 1,
+      "station_id": 1
+    },
+    {
+      "prix_id": 2,
+      "bascul_calcul": "arbitraires",
+      "regles": "pourcentage",
+      "montant": 10.00,
+      "result_ttc": 989.99,
+      "result_ht": 939.99,
+      "client_id": 2,
+      "station_id": 1
+    }
+  ],
+  "information_logistique": [
+    {
+      "entrepot_id": 1,
+      "minimum": 5,
+      "maximum": 100,
+      "is_active_alert": true,
+      "client_id": 1,
+      "station_id": 1
+    },
+    {
+      "entrepot_id": 2,
+      "minimum": 2,
+      "maximum": 50,
+      "is_active_alert": false,
+      "client_id": 1,
+      "station_id": 1
+    }
+  ]
+}</pre></div>
+
+                <div class="example"><pre># Créer un produit simple (champs requis uniquement)
+POST http://192.168.1.13:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Ordinateur portable",
+  "station_id": 1,
+  "client_id": 1
+}</pre></div>
+
+                <div class="example"><pre># Mettre à jour un produit avec taxes
+PUT http://192.168.1.13:3004/api/products/1
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Ordinateur portable Dell Inspiron 15 - Mise à jour",
+  "tva_id": 1,
+  "taxe_id": 1,
+  "prix_unitaires": 799.99,
+  "station_id": 1,
+  "client_id": 2,
+  "autoriser_vente_stock_vide": true,
+  "result_ht": 799.99,
+  "result_ttc": 951.99,
+  "produit_avec_numero_serie": false,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Nouvelle Taxe Eco",
+      "valeur": 7.00,
+      "valeur_fixe": true,
+      "type": "+"
+    }
+  ],
+  "liste_prix": [
+    {
+      "prix_id": 1,
+      "bascul_calcul": "prix_public",
+      "regles": "fixe",
+      "montant": 30.00,
+      "result_ttc": 829.99,
+      "result_ht": 799.99,
+      "client_id": 1,
+      "station_id": 1
+    }
+  ],
+  "information_logistique": [
+    {
+      "entrepot_id": 1,
+      "minimum": 3,
+      "maximum": 80,
+      "is_active_alert": true,
+      "client_id": 1,
+      "station_id": 1
+    }
+  ]
+}</pre></div>
+
+                <div class="example"><pre># Créer un produit simple avec taxes
+POST http://192.168.1.13:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Produit Test avec Taxes",
+  "station_id": 1,
+  "client_id": 1,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Simple",
+      "valeur": 15.00,
+      "type": "+"
+    }
+  ]
+}</pre></div>
+
+                <div class="example"><pre># Archiver un produit
+PATCH http://192.168.1.13:3004/api/products/1/archive
+Content-Type: application/json
+
+{
+  "is_archive": true
+}</pre></div>
+
+                <div class="example"><pre># Lister les produits d'une station (avec enrichissement automatique)
+GET http://192.168.1.13:3004/api/products/station/1?page=1&limit=10&is_archive=false
+
+# Réponse enrichie
+{
+  "data": [
+    {
+      "id": 1,
+      "nom": "Ordinateur portable Dell",
+      "unite_id": 1,
+      "categories_id": 2,
+      "marque_id": 3,
+      "taxe_id": 1,
+      "tva_id": 2,
+      "station_id": 1,
+      "autoriser_vente_stock_vide": false,
+      "result_ht": 899.99,
+      "result_ttc": 1070.99,
+      "produit_avec_numero_serie": true,
+      "unite": {
+        "id": 1,
+        "libelle": "Pièce",
+        "station_id": 1,
+        "user_id": 1
+      },
+      "categorie": {
+        "id": 2,
+        "libelle": "Électronique",
+        "station_id": 1,
+        "user_id": 1
+      },
+      "marque": {
+        "id": 3,
+        "libelle": "Dell",
+        "station_id": 1,
+        "user_id": 1
+      },
+      "taxe": {
+        "id": 1,
+        "nom": "Taxe Eco",
+        "valeur": 5.00,
+        "station_id": 1
+      },
+      "tva": {
+        "id": 2,
+        "valeur": 19.00,
+        "type": "pourcentage",
+        "station_id": 1
+      },
+      "liste_prix": [...],
+      "informations_logistique": [...],
+      "taxes": [
+        {
+          "id": 1,
+          "nom": "Taxe Eco-Contribution",
+          "valeur": 5.50,
+          "type": "+",
+          "client_id": 1,
+          "station_id": 1
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 25,
+    "pages": 3,
+    "nb_total_pages": 3
+  }
+}</pre></div>
+
+                <div class="example"><pre># Récupérer un produit par ID (avec enrichissement automatique)
+GET http://192.168.1.13:3004/api/products/1
+
+# Réponse enrichie
+{
+  "id": 1,
+  "nom": "Ordinateur portable Dell",
+  "unite_id": 1,
+  "categories_id": 2,
+  "marque_id": 3,
+  "taxe_id": 1,
+  "tva_id": 2,
+  "station_id": 1,
+  "autoriser_vente_stock_vide": false,
+  "result_ht": 899.99,
+  "result_ttc": 1070.99,
+  "produit_avec_numero_serie": true,
+  "unite": {
+    "id": 1,
+    "libelle": "Pièce",
+    "station_id": 1,
+    "user_id": 1
+  },
+  "categorie": {
+    "id": 2,
+    "libelle": "Électronique",
+    "station_id": 1,
+    "user_id": 1
+  },
+  "marque": {
+    "id": 3,
+    "libelle": "Dell",
+    "station_id": 1,
+    "user_id": 1
+  },
+  "taxe": {
+    "id": 1,
+    "nom": "Taxe Eco",
+    "valeur": 5.00,
+    "station_id": 1
+  },
+  "tva": {
+    "id": 2,
+    "valeur": 19.00,
+    "type": "pourcentage",
+    "station_id": 1
+  },
+  "liste_prix": [...],
+  "informations_logistique": [...],
+  "taxes": [
+    {
+      "id": 1,
+      "nom": "Taxe Eco-Contribution",
+      "valeur": 5.50,
+      "type": "+",
+      "client_id": 1,
+      "station_id": 1
+    }
+  ]
+}</pre></div>
+                <div class="example"><pre># Création multiple (tableau direct)
+POST http://192.168.1.13:3004/api/products/bulk
+Content-Type: application/json
+
+[
+  {
+    "type": "matériel",
+    "nom": "Produit A",
+    "prix_unitaires": 100.5,
+    "ref_interne": "A-001",
+    "description": "Optionnel",
+    "station_id": 1,
+    "client_id": 10
+  },
+  {
+    "type": "service",
+    "nom": "Consultation",
+    "prix_unitaires": 50,
+    "ref_interne": "S-100",
+    "station_id": 1,
+    "client_id": 10
+  }
+]</pre></div>
+
+                <div class="example"><pre># Création multiple (objet enveloppe)
+POST http://192.168.1.13:3004/api/products/bulk
+Content-Type: application/json
+
+{
+  "products": [
+    {
+      "type": "matériel",
+      "nom": "Produit A",
+      "prix_unitaires": 100.5,
+      "ref_interne": "A-001",
+      "description": "Optionnel",
+      "station_id": 1,
+      "client_id": 10
+    },
+    {
+      "type": "service",
+      "nom": "Consultation",
+      "prix_unitaires": 50,
+      "ref_interne": "S-100",
+      "station_id": 1,
+      "client_id": 10
+    }
+  ]
+}</pre></div>
+            </div>
+        </div>
+
+        <div class="section" id="errors">
+            <div class="section-header"><h2>❌ Gestion des Erreurs</h2></div>
+            <div class="section-content">
+                <div class="response"><div class="response-header"><span class="status-code error">400 Bad Request</span> Validation</div><pre>{ "message":"Validation échouée", "errors":["type invalide (doit être \"matériel\" ou \"service\")", "nom invalide (requis, 1-255 caractères)"] }</pre></div>
+                <div class="response"><div class="response-header"><span class="status-code error">400 Bad Request</span> Validation (bulk)</div><pre>{
+  "message": "Validation échouée",
+  "items": [
+    { "index": 0, "errors": ["nom invalide (requis, 1-255 caractères)"] },
+    { "index": 2, "errors": ["station_id invalide (entier positif requis)"] }
+  ]
+}</pre></div>
+                <div class="response"><div class="response-header"><span class="status-code error">404 Not Found</span> Produit introuvable</div><pre>{ "message":"Produit introuvable" }</pre></div>
+                <div class="response"><div class="response-header"><span class="status-code error">500 Internal Server Error</span> Erreur serveur</div><pre>{ "message":"Erreur serveur", "error":"..." }</pre></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

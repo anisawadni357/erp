@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "Products API - Exemples avec Taxes",
+    "description": "Exemples JSON pour tester les produits avec plusieurs taxes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST - Créer un produit avec plusieurs taxes (complet)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"matériel\",\n  \"nom\": \"Ordinateur portable Dell Inspiron 15\",\n  \"tva_id\": 1,\n  \"taxe_id\": 1,\n  \"prix_unitaires\": 899.99,\n  \"image\": \"https://example.com/images/dell-inspiron-15.jpg\",\n  \"marque_id\": 1,\n  \"categories_id\": 1,\n  \"unite_id\": 1,\n  \"ref_interne\": \"ORD-DELL-001\",\n  \"ref_fabricant\": \"DELL-INSP-15-2024\",\n  \"description\": \"Ordinateur portable Dell Inspiron 15 pouces avec processeur Intel i5, 8GB RAM, 256GB SSD.\",\n  \"station_id\": 1,\n  \"client_id\": 1,\n  \"autoriser_vente_stock_vide\": false,\n  \"result_ht\": 899.99,\n  \"result_ttc\": 1070.99,\n  \"produit_avec_numero_serie\": true,\n  \"taxes\": [\n    {\n      \"taxes_id\": null,\n      \"client_id\": 1,\n      \"station_id\": 1,\n      \"nom\": \"Taxe Eco-Contribution\",\n      \"label\": \"Eco-Taxe\",\n      \"valeur\": 5.50,\n      \"valeur_fixe\": true,\n      \"valeur_pourcentage\": false,\n      \"applique_avant_tva\": true,\n      \"applique_apres_tva\": false,\n      \"taxe_applique_sur_produits\": true,\n      \"type\": \"+\",\n      \"applique_sur_product\": true,\n      \"statut\": true\n    },\n    {\n      \"taxes_id\": null,\n      \"client_id\": 1,\n      \"station_id\": 1,\n      \"nom\": \"Taxe de Recyclage\",\n      \"label\": \"Recyclage\",\n      \"valeur\": 2.00,\n      \"valeur_fixe\": true,\n      \"valeur_pourcentage\": false,\n      \"applique_avant_tva\": false,\n      \"applique_apres_tva\": true,\n      \"taxe_applique_sur_produits\": true,\n      \"type\": \"+\",\n      \"applique_sur_product\": true,\n      \"statut\": true\n    },\n    {\n      \"taxes_id\": null,\n      \"client_id\": 1,\n      \"station_id\": 1,\n      \"nom\": \"Remise Promotionnelle\",\n      \"label\": \"Promo\",\n      \"valeur\": 10.00,\n      \"valeur_fixe\": false,\n      \"valeur_pourcentage\": true,\n      \"applique_avant_tva\": true,\n      \"applique_apres_tva\": false,\n      \"taxe_applique_sur_produits\": true,\n      \"type\": \"-\",\n      \"applique_sur_product\": true,\n      \"statut\": true\n    }\n  ],\n  \"liste_prix\": [\n    {\n      \"prix_id\": 1,\n      \"bascul_calcul\": \"prix_public\",\n      \"regles\": \"fixe\",\n      \"montant\": 50.00,\n      \"result_ttc\": 949.99,\n      \"result_ht\": 899.99,\n      \"client_id\": 1,\n      \"station_id\": 1\n    }\n  ],\n  \"information_logistique\": [\n    {\n      \"entrepot_id\": 1,\n      \"minimum\": 5,\n      \"maximum\": 100,\n      \"is_active_alert\": true,\n      \"client_id\": 1,\n      \"station_id\": 1\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/products",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products"]
+        }
+      }
+    },
+    {
+      "name": "POST - Créer un produit simple avec taxes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"matériel\",\n  \"nom\": \"Produit Test avec Taxes\",\n  \"station_id\": 1,\n  \"client_id\": 1,\n  \"taxes\": [\n    {\n      \"client_id\": 1,\n      \"station_id\": 1,\n      \"nom\": \"Taxe Simple\",\n      \"valeur\": 15.00,\n      \"type\": \"+\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/products",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products"]
+        }
+      }
+    },
+    {
+      "name": "PUT - Mettre à jour un produit avec taxes",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"matériel\",\n  \"nom\": \"Ordinateur portable Dell Inspiron 15 - Mis à jour\",\n  \"tva_id\": 1,\n  \"taxe_id\": 1,\n  \"prix_unitaires\": 999.99,\n  \"station_id\": 1,\n  \"client_id\": 1,\n  \"taxes\": [\n    {\n      \"client_id\": 1,\n      \"station_id\": 1,\n      \"nom\": \"Nouvelle Taxe Eco\",\n      \"label\": \"Eco-Taxe V2\",\n      \"valeur\": 7.00,\n      \"valeur_fixe\": true,\n      \"valeur_pourcentage\": false,\n      \"applique_avant_tva\": true,\n      \"applique_apres_tva\": false,\n      \"taxe_applique_sur_produits\": true,\n      \"type\": \"+\",\n      \"applique_sur_product\": true,\n      \"statut\": true\n    },\n    {\n      \"client_id\": 1,\n      \"station_id\": 1,\n      \"nom\": \"Remise Fidélité\",\n      \"valeur\": 5.00,\n      \"valeur_pourcentage\": true,\n      \"type\": \"-\",\n      \"statut\": true\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/products/:id",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET - Récupérer un produit (avec taxes incluses)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/:id",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET - Liste des produits par station (avec taxes)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/products/station/:station_id?page=1&limit=10&is_archive=false",
+          "host": ["{{base_url}}"],
+          "path": ["api", "products", "station", ":station_id"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "is_archive",
+              "value": "false"
+            }
+          ],
+          "variable": [
+            {
+              "key": "station_id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3004"
+    }
+  ]
+}
+
+
+

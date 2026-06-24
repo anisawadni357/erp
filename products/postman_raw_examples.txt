@@ -1,0 +1,245 @@
+===========================================
+EXEMPLES JSON POUR POSTMAN - PRODUITS AVEC TAXES
+===========================================
+
+1. POST - Créer un produit avec plusieurs taxes (complet)
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Ordinateur portable Dell Inspiron 15",
+  "tva_id": 1,
+  "taxe_id": 1,
+  "prix_unitaires": 899.99,
+  "image": "https://example.com/images/dell-inspiron-15.jpg",
+  "marque_id": 1,
+  "categories_id": 1,
+  "unite_id": 1,
+  "ref_interne": "ORD-DELL-001",
+  "ref_fabricant": "DELL-INSP-15-2024",
+  "description": "Ordinateur portable Dell Inspiron 15 pouces avec processeur Intel i5, 8GB RAM, 256GB SSD.",
+  "station_id": 1,
+  "client_id": 1,
+  "autoriser_vente_stock_vide": false,
+  "result_ht": 899.99,
+  "result_ttc": 1070.99,
+  "produit_avec_numero_serie": true,
+  "taxes": [
+    {
+      "taxes_id": null,
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Eco-Contribution",
+      "label": "Eco-Taxe",
+      "valeur": 5.50,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_avant_tva": true,
+      "applique_apres_tva": false,
+      "taxe_applique_sur_produits": true,
+      "type": "+",
+      "applique_sur_product": true,
+      "statut": true
+    },
+    {
+      "taxes_id": null,
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe de Recyclage",
+      "label": "Recyclage",
+      "valeur": 2.00,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_avant_tva": false,
+      "applique_apres_tva": true,
+      "taxe_applique_sur_produits": true,
+      "type": "+",
+      "applique_sur_product": true,
+      "statut": true
+    },
+    {
+      "taxes_id": null,
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Remise Promotionnelle",
+      "label": "Promo",
+      "valeur": 10.00,
+      "valeur_fixe": false,
+      "valeur_pourcentage": true,
+      "applique_avant_tva": true,
+      "applique_apres_tva": false,
+      "taxe_applique_sur_produits": true,
+      "type": "-",
+      "applique_sur_product": true,
+      "statut": true
+    }
+  ]
+}
+
+
+2. POST - Créer un produit simple avec une seule taxe
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Produit Test avec Taxe",
+  "station_id": 1,
+  "client_id": 1,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Simple",
+      "valeur": 15.00,
+      "type": "+"
+    }
+  ]
+}
+
+
+3. PUT - Mettre à jour un produit avec nouvelles taxes
+===========================================
+PUT http://localhost:3004/api/products/1
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Produit Mis à Jour",
+  "prix_unitaires": 999.99,
+  "station_id": 1,
+  "client_id": 1,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Nouvelle Taxe Eco",
+      "label": "Eco-Taxe V2",
+      "valeur": 7.00,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_avant_tva": true,
+      "applique_apres_tva": false,
+      "taxe_applique_sur_produits": true,
+      "type": "+",
+      "applique_sur_product": true,
+      "statut": true
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Remise Fidélité",
+      "valeur": 5.00,
+      "valeur_pourcentage": true,
+      "type": "-",
+      "statut": true
+    }
+  ]
+}
+
+
+4. GET - Récupérer un produit (les taxes seront incluses automatiquement)
+===========================================
+GET http://localhost:3004/api/products/1
+
+
+5. GET - Liste des produits par station (avec taxes)
+===========================================
+GET http://localhost:3004/api/products/station/1?page=1&limit=10&is_archive=false
+
+
+6. POST - Produit avec taxes en pourcentage
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "service",
+  "nom": "Service de Maintenance",
+  "station_id": 1,
+  "client_id": 1,
+  "prix_unitaires": 150.00,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Service (5%)",
+      "valeur": 5.00,
+      "valeur_fixe": false,
+      "valeur_pourcentage": true,
+      "applique_avant_tva": true,
+      "type": "+"
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Remise Volume (10%)",
+      "valeur": 10.00,
+      "valeur_fixe": false,
+      "valeur_pourcentage": true,
+      "applique_avant_tva": true,
+      "type": "-"
+    }
+  ]
+}
+
+
+7. POST - Produit avec taxes fixes
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Produit avec Taxes Fixes",
+  "station_id": 1,
+  "client_id": 1,
+  "prix_unitaires": 500.00,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Frais de Manutention",
+      "valeur": 10.00,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_avant_tva": true,
+      "type": "+"
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Frais de Livraison",
+      "valeur": 15.00,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_apres_tva": true,
+      "type": "+"
+    }
+  ]
+}
+
+
+===========================================
+CHAMPS REQUIS POUR LES TAXES
+===========================================
+- client_id (requis) : ID du client
+- station_id (requis) : ID de la station
+- nom (optionnel) : Nom de la taxe (max 350 caractères)
+- label (optionnel) : Label de la taxe (max 350 caractères)
+- valeur (optionnel) : Valeur de la taxe (nombre positif)
+- valeur_fixe (optionnel, défaut: true) : Si la valeur est fixe
+- valeur_pourcentage (optionnel, défaut: false) : Si la valeur est en pourcentage
+- applique_avant_tva (optionnel, défaut: true) : Appliquer avant TVA
+- applique_apres_tva (optionnel, défaut: false) : Appliquer après TVA
+- taxe_applique_sur_produits (optionnel, défaut: true) : Taxe appliquée sur produits
+- type (optionnel) : "+" ou "-" (ajout ou soustraction)
+- applique_sur_product (optionnel, défaut: false) : Appliquer sur le produit
+- statut (optionnel, défaut: true) : Statut actif/inactif
+- taxes_id (optionnel) : ID de référence à une autre taxe
+
+
+

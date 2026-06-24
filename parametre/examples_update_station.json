@@ -1,0 +1,35 @@
+{
+  "label": "Station Modifiée",
+  "nom_entreprise": "Entreprise Modifiée",
+  "matricule_fiscale": "987654321",
+  "site_web": "https://example-modified.com",
+  "client_id": 4,
+  "station_id": 8,
+  "logo": "/uploads/new-logo.png",
+  "adresses": [
+    {
+      "pays": "Tunisie",
+      "region": "Tunis",
+      "code_postal": "1000",
+      "adresse": "456 Nouvelle Rue"
+    }
+  ],
+  "coordonnees": [
+    {
+      "prenom": "Mohamed",
+      "nom": "Ben Salah",
+      "email": "mohamed.bensalah@example.com",
+      "telephone": [
+        {
+          "type": "mobile",
+          "numero": "+216 98 765 432"
+        },
+        {
+          "type": "fixe",
+          "numero": "+216 71 123 456"
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,15 @@
+{
+  "document_id": 4,
+  "montant_total": 150600.00,
+  "montant_ttc": 150600.00,
+  "net_a_payer": 150600.00,
+  "user_id": 1,
+  "lignes_paiement": [
+    {
+      "type_paiement": "espece",
+      "montant": 150600.00
+    }
+  ]
+}
+
+

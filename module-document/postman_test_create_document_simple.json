@@ -1,0 +1,36 @@
+{
+  "date": "2025-12-15T00:00:00.000Z",
+  "date_livraison": "2025-12-20T00:00:00.000Z",
+  "note": "Document simple de test",
+  "timbre_fiscal": 0.60,
+  "user_id": 4,
+  "station_id": 8,
+  "type_document_id": 7,
+  "statut_id": 9,
+  "client_id": 1,
+  "aff_montant_ttc": true,
+  "aff_code_bar": true,
+  "aff_date_échéance": false,
+  "aff_date_liv": true,
+  "aff_montant_total": true,
+  "aff_coordonnées": false,
+  "référence": true,
+  "quantité": true,
+  "unité": true,
+  "prix_unitaire": true,
+  "tva": true,
+  "remise": false,
+  "lignes_document": [
+    {
+      "libelle": "Produit Simple",
+      "qnt": 2,
+      "prix_ht": 100.00,
+      "remise": 0.00,
+      "tva": 19.00,
+      "product_id": null
+    }
+  ]
+}
+
+
+

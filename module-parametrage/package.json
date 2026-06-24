@@ -1,0 +1,21 @@
+{
+  "name": "module-parametrage",
+  "version": "1.0.0",
+  "description": "Microservice paramétrage (param_table, coordinate_param)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.1",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "license": "ISC"
+}

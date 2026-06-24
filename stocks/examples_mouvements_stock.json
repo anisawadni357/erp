@@ -1,0 +1,160 @@
+{
+  "examples": {
+    "create_mouvement_bon_reception": {
+      "description": "Exemple pour créer un mouvement de bon de réception",
+      "method": "POST",
+      "url": "/api/mouvements-stock",
+      "body": {
+        "product_id": 1,
+        "entrepot_id": 1,
+        "station_id": 8,
+        "user_id": 4,
+        "type": "BON RECEPTION",
+        "quantite": "100.00",
+        "date": "2026-01-26T10:00:00Z",
+        "reference_document": "BR-2026-001",
+        "document_id": null
+      }
+    },
+    "create_mouvement_bon_livraison": {
+      "description": "Exemple pour créer un mouvement de bon de livraison",
+      "method": "POST",
+      "url": "/api/mouvements-stock",
+      "body": {
+        "product_id": 1,
+        "entrepot_id": 1,
+        "station_id": 8,
+        "user_id": 4,
+        "type": "BON LIVRAISON",
+        "quantite": "50.00",
+        "date": "2026-01-26T11:00:00Z",
+        "reference_document": "BL-2026-001",
+        "document_id": 10
+      }
+    },
+    "create_mouvement_avoir": {
+      "description": "Exemple pour créer un mouvement d'avoir (retour de marchandise)",
+      "method": "POST",
+      "url": "/api/mouvements-stock",
+      "body": {
+        "product_id": 1,
+        "entrepot_id": 1,
+        "station_id": 8,
+        "user_id": 4,
+        "type": "AVOIR",
+        "quantite": "25.00",
+        "date": "2026-01-26T12:00:00Z",
+        "reference_document": "AV-2026-001",
+        "document_id": null
+      }
+    },
+    "create_mouvement_bon_transfert": {
+      "description": "Exemple pour créer un mouvement de bon de transfert",
+      "method": "POST",
+      "url": "/api/mouvements-stock",
+      "body": {
+        "product_id": 1,
+        "entrepot_id": 1,
+        "station_id": 8,
+        "user_id": 4,
+        "type": "BON TRANSFERT",
+        "quantite": "30.00",
+        "date": "2026-01-26T13:00:00Z",
+        "reference_document": "BT-2026-001",
+        "document_id": null
+      }
+    },
+    "create_mouvement_inventaire": {
+      "description": "Exemple pour créer un mouvement d'inventaire",
+      "method": "POST",
+      "url": "/api/mouvements-stock",
+      "body": {
+        "product_id": 1,
+        "entrepot_id": 1,
+        "station_id": 8,
+        "user_id": 4,
+        "type": "INVENTAIRE",
+        "quantite": "450.00",
+        "date": "2026-01-26T14:00:00Z",
+        "reference_document": "INV-2026-001",
+        "document_id": null
+      }
+    },
+    "get_all_mouvements": {
+      "description": "Exemple pour récupérer tous les mouvements",
+      "method": "GET",
+      "url": "/api/mouvements-stock?page=1&limit=10",
+      "query_params": {
+        "page": 1,
+        "limit": 10,
+        "product_id": 1,
+        "entrepot_id": 1,
+        "station_id": 8,
+        "user_id": 4,
+        "type": "BON RECEPTION",
+        "date_from": "2026-01-01",
+        "date_to": "2026-01-31"
+      }
+    },
+    "get_mouvement_by_id": {
+      "description": "Exemple pour récupérer un mouvement par ID",
+      "method": "GET",
+      "url": "/api/mouvements-stock/1"
+    },
+    "get_mouvements_by_product": {
+      "description": "Mouvements par produit : station_id et user_id obligatoires (query ou body)",
+      "method": "GET",
+      "url": "/api/mouvements-stock/product/1?page=1&limit=10&station_id=8&user_id=4",
+      "query_params": {
+        "station_id": 8,
+        "user_id": 4,
+        "page": 1,
+        "limit": 10
+      }
+    },
+    "get_mouvements_by_entrepot": {
+      "description": "Exemple pour récupérer les mouvements d'un entrepôt",
+      "method": "GET",
+      "url": "/api/mouvements-stock/entrepot/1?page=1&limit=10"
+    },
+    "delete_mouvement": {
+      "description": "Exemple pour supprimer un mouvement (recalcule automatiquement le stock)",
+      "method": "DELETE",
+      "url": "/api/mouvements-stock/1"
+    },
+    "transfer_stock_entre_entrepots": {
+      "description": "Transfert : station_id et user_id viennent du body (optionnellement par jambe)",
+      "method": "POST",
+      "url": "/api/stock/transfer",
+      "body": {
+        "entrepot_initial_id": 1,
+        "entrepot_dest_id": 2,
+        "product_id": 10,
+        "quantity": 5,
+        "station_id": 8,
+        "user_id": 4,
+        "station_id_sortie": 8,
+        "user_id_sortie": 4,
+        "station_id_entree": 9,
+        "user_id_entree": 4,
+        "reference_document": "BT-2026-001",
+        "document_id": 100,
+        "date": "2026-01-26T15:00:00Z"
+      }
+    }
+  },
+  "notes": {
+    "types_mouvements": [
+      "BON RECEPTION - Ajoute de la quantité au stock (réception de marchandise)",
+      "BON LIVRAISON - Retire de la quantité du stock (livraison à un client)",
+      "AVOIR - Ajoute de la quantité au stock (retour de marchandise, avoir)",
+      "BON TRANSFERT - Retire de la quantité du stock (transfert vers un autre entrepôt)",
+      "INVENTAIRE - Ajoute de la quantité au stock (ajustement d'inventaire)"
+    ],
+    "comportement": {
+      "create": "Lors de la création d'un mouvement, le stock est automatiquement mis à jour",
+      "delete": "Lors de la suppression d'un mouvement, le stock est recalculé en annulant l'effet du mouvement"
+    },
+    "station_user": "station_id et user_id sur POST /api/mouvements-stock sont les valeurs envoyées par le client (traçabilité), sans contrainte d'égalité avec l'entrepôt."
+  }
+}

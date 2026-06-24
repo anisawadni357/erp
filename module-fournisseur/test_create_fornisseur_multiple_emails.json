@@ -1,0 +1,47 @@
+{
+  "type": "Professionnel",
+  "civilite": "Femme",
+  "nom_prenom": "Marie Martin",
+  "station_id": 1,
+  "user_id": 1,
+  "identifiant_unique": "FOUR002",
+  "emails": [
+    "marie.martin@entreprise.com",
+    "contact@entreprise.com",
+    "comptabilite@entreprise.com"
+  ],
+  "telephones": [
+    {
+      "type": "mobile",
+      "num_tel": "+33123456789",
+      "code_pays": "+33"
+    },
+    {
+      "type": "fixe",
+      "num_tel": "0123456789",
+      "code_pays": "+33"
+    }
+  ],
+  "adresses": [
+    {
+      "type": "adresse_fac",
+      "pays": "France",
+      "region": "Île-de-France",
+      "code_postal": "75001",
+      "adresse": "123 Rue de la Paix, Paris"
+    },
+    {
+      "type": "adresse_li",
+      "pays": "France",
+      "region": "Île-de-France",
+      "code_postal": "75002",
+      "adresse": "456 Avenue des Champs, Paris"
+    }
+  ],
+  "information": {
+    "encours_atorise": "50000",
+    "prix_id": 1,
+    "type_date": "jours",
+    "nb_date": 30
+  }
+}

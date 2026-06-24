@@ -1,0 +1,55 @@
+{
+  "type": "Professionnel",
+  "civilite": "Homme",
+  "nom_prenom": "Jean Dupont",
+  "station_id": 1,
+  "user_id": 1,
+  "identifiant_unique": "CLI-2024-001",
+  "nom_entreprise": "Dupont Entreprise SARL",
+  "numero_identification_fiscale": "FR12345678901",
+  "site_web": "https://www.dupont-entreprise.com",
+  "emails": [
+    "jean.dupont@example.com",
+    "contact@dupont-entreprise.com",
+    "support@dupont-entreprise.com"
+  ],
+  "telephones": [
+    {
+      "type": "mobile",
+      "num_tel": "0123456789",
+      "code_pays": "+33"
+    },
+    {
+      "type": "fixe",
+      "num_tel": "0123456780",
+      "code_pays": "+33"
+    },
+    {
+      "type": "whatsapp",
+      "num_tel": "0123456789",
+      "code_pays": "+33"
+    }
+  ],
+  "adresses": [
+    {
+      "type": "adresse_fac",
+      "pays": "France",
+      "region": "Île-de-France",
+      "code_postal": "75001",
+      "adresse": "123 Rue de la Paix, Paris"
+    },
+    {
+      "type": "adresse_li",
+      "pays": "France",
+      "region": "Île-de-France",
+      "code_postal": "75002",
+      "adresse": "456 Avenue des Champs-Élysées, Paris"
+    }
+  ],
+  "information": {
+    "encours_atorise": "5000.00",
+    "prix_id": 1,
+    "type_date": "jours",
+    "nb_date": 30
+  }
+}

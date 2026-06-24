@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Document - API Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .post { background: #28a745; color: white; }
+        .get { background: #007bff; color: white; }
+        .put { background: #ffc107; color: black; }
+        .patch { background: #6c757d; color: white; }
+        .delete { background: #dc3545; color: white; }
+        .url {
+            font-family: 'Courier New', monospace;
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .json-example {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        .response {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .error {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .param-table th, .param-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .param-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        .param-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .back-link {
+            display: inline-block;
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .back-link:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← Retour à l'index</a>
+        
+        <h1>📄 Module Document - API Documentation</h1>
+        
+        <div class="note">
+            <strong>Base URL:</strong> <code>http://192.168.1.13:3006/api/documents</code><br>
+            <strong>Description:</strong> Gestion complète des documents avec leurs lignes associées, projets, entreprises, coordonnées bancaires, clients et fournisseurs.
+        </div>
+
+        <h2>🚀 Endpoints Disponibles</h2>
+
+        <!-- 1. Créer un Document -->
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> Créer un Document</h3>
+            <div class="url">POST /api/documents</div>
+            <p>Crée un nouveau document avec toutes ses données associées (lignes, projets, entreprises, coordonnées bancaires, client et fournisseur).</p>
+            
+            <h4>Exemple de requête JSON :</h4>
+            <div class="json-example">
+{
+  "date": "2024-01-15",
+  "date_livraison": "2024-01-20",
+  "note": "Facture pour nouveau client",
+  "timbre_fiscal": 1.00,
+  "user_id": 1,
+  "station_id": 1,
+  "type_document_id": 1,
+  "statut_id": 1,
+  "client_data": {
+    "nom_client": "Client Test",
+    "identifiant_unique": "CLI-2024-001",
+    "adresse": "123 Rue de la Paix, Paris",
+    "email": "client@test.com",
+    "telephone": "0123456789"
+  },
+  "fornisseur_data": {
+    "nom_entreprise": "Fournisseur Test SARL",
+    "numero_identification_fiscale": "123456789",
+    "responsable": "Jean Dupont",
+    "phone": "0987654321",
+    "adresse": "456 Avenue des Champs, Lyon",
+    "email": "contact@fournisseur.com"
+  },
+  "lignes_document": [
+    {
+      "libelle": "Produit A",
+      "qnt": 2,
+      "prix_ht": 100.00,
+      "tva": 19.00
+    },
+    {
+      "libelle": "Service B",
+      "qnt": 1,
+      "prix_ht": 50.00,
+      "tva": 19.00
+    }
+  ],
+  "projets": [
+    {
+      "id_projet": "PROJ-001",
+      "titre": "Projet Alpha"
+    }
+  ],
+  "entreprises": [
+    {
+      "nom_entreprise": "Mon Entreprise SARL",
+      "adresse": "789 Boulevard Central, Marseille",
+      "matricule_fiscale": "987654321"
+    }
+  ],
+  "coordonnees_bancaires": [
+    {
+      "nom": "Compte Principal",
+      "rib": "12345678901234567890123"
+    }
+  ]
+}
+            </div>
+
+            <h4>Réponse de succès (201) :</h4>
+            <div class="response">
+{
+  "success": true,
+  "message": "Document créé avec succès",
+  "data": {
+    "document": {
+      "id": 1,
+      "ref_externe": "DOC-25-1234",
+      "date": "2024-01-15",
+      "date_livraison": "2024-01-20",
+      "note": "Facture pour nouveau client",
+      "total_ht": 250.00,
+      "total_tva": 47.50,
+      "total_ttc": 297.50,
+      "timbre_fiscal": 1.00,
+      "net_payer": 298.50,
+      "user_id": 1,
+      "station_id": 1,
+      "typeDocument": {
+        "id": 1,
+        "titre": "FACTURE",
+        "description": "Document de facturation"
+      },
+      "statut": {
+        "id": 1,
+        "titre": "Brouillon",
+        "description": "Document en cours de création",
+        "couleur": "#6c757d"
+      },
+      "lignesDocument": [...],
+      "projets": [...],
+      "entreprises": [...],
+      "coordonneesBancaires": [...]
+    },
+    "client": {...},
+    "fornisseur": {...},
+    "lignes_created": 2,
+    "projets_created": 1,
+    "entreprises_created": 1,
+    "coordonnees_created": 1,
+    "client_created": true,
+    "fornisseur_created": true
+  }
+}
+            </div>
+        </div>
+
+        <!-- 2. Récupérer tous les Documents -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Récupérer tous les Documents (Paginated)</h3>
+            <div class="url">GET /api/documents</div>
+            <p>Récupère tous les documents avec pagination et filtres.</p>
+            
+            <h4>Paramètres de requête :</h4>
+            <table class="param-table">
+                <tr>
+                    <th>Paramètre</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>page</td>
+                    <td>integer</td>
+                    <td>Numéro de page (défaut: 1)</td>
+                </tr>
+                <tr>
+                    <td>limit</td>
+                    <td>integer</td>
+                    <td>Nombre d'éléments par page (défaut: 10)</td>
+                </tr>
+                <tr>
+                    <td>type_document_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par type de document</td>
+                </tr>
+                <tr>
+                    <td>statut_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par statut</td>
+                </tr>
+                <tr>
+                    <td>station_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par station</td>
+                </tr>
+                <tr>
+                    <td>user_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par utilisateur</td>
+                </tr>
+                <tr>
+                    <td>date_from</td>
+                    <td>string</td>
+                    <td>Filtrer par date de début (YYYY-MM-DD)</td>
+                </tr>
+                <tr>
+                    <td>date_to</td>
+                    <td>string</td>
+                    <td>Filtrer par date de fin (YYYY-MM-DD)</td>
+                </tr>
+                <tr>
+                    <td>ref_externe</td>
+                    <td>string</td>
+                    <td>Rechercher par référence externe (recherche partielle)</td>
+                </tr>
+            </table>
+
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents?page=1&limit=5&type_document_id=1&statut_id=3</div>
+        </div>
+
+        <!-- 3. Récupérer un Document par ID -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Récupérer un Document par ID</h3>
+            <div class="url">GET /api/documents/:id</div>
+            <p>Récupère un document spécifique avec toutes ses données associées.</p>
+            
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents/1</div>
+        </div>
+
+        <!-- 4. Modifier un Document -->
+        <div class="endpoint">
+            <h3><span class="method put">PUT</span> Modifier un Document</h3>
+            <div class="url">PUT /api/documents/:id</div>
+            <p>Modifie un document existant et ses données associées.</p>
+            
+            <h4>Exemple de requête JSON :</h4>
+            <div class="json-example">
+{
+  "date": "2024-01-16",
+  "note": "Facture mise à jour",
+  "statut_id": 3,
+  "lignes_document": [
+    {
+      "libelle": "Produit A Modifié",
+      "qnt": 3,
+      "prix_ht": 120.00,
+      "tva": 19.00
+    }
+  ]
+}
+            </div>
+        </div>
+
+        <!-- 4.5. Modifier uniquement le Statut d'un Document -->
+        <div class="endpoint">
+            <h3><span class="method patch">PATCH</span> Modifier uniquement le Statut d'un Document</h3>
+            <div class="url">PATCH /api/documents/:id/statut</div>
+            <p>Met à jour uniquement le statut d'un document existant. Cette méthode est plus légère et plus rapide que PUT car elle ne modifie que le champ statut_id.</p>
+            
+            <h4>Paramètres de l'URL :</h4>
+            <table class="param-table">
+                <tr>
+                    <th>Paramètre</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>id</td>
+                    <td>integer</td>
+                    <td>ID du document à modifier (obligatoire)</td>
+                </tr>
+            </table>
+
+            <h4>Paramètres du Body :</h4>
+            <table class="param-table">
+                <tr>
+                    <th>Paramètre</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>statut_id</td>
+                    <td>integer</td>
+                    <td>ID du nouveau statut (obligatoire)</td>
+                </tr>
+                <tr>
+                    <td>station_id</td>
+                    <td>integer</td>
+                    <td>ID de la station pour validation (obligatoire). Doit correspondre à la station du document.</td>
+                </tr>
+            </table>
+
+            <h4>Body JSON requis :</h4>
+            <div class="json-example">
+{
+  "statut_id": 3,
+  "station_id": 1
+}
+            </div>
+
+            <h4>Exemple de requête :</h4>
+            <div class="url">PATCH /api/documents/1/statut</div>
+            <div class="json-example">
+{
+  "statut_id": 3,
+  "station_id": 1
+}
+            </div>
+
+            <h4>Réponse de succès (200) :</h4>
+            <div class="response">
+{
+  "success": true,
+  "message": "Statut du document mis à jour avec succès",
+  "data": {
+    "document": {
+      "id": 1,
+      "ref_externe": "DOC-24-1234",
+      "date": "2024-01-15T10:30:00.000Z",
+      "date_livraison": "2024-01-20T10:30:00.000Z",
+      "note": "Facture pour nouveau client",
+      "timbre_fiscal": 1.00,
+      "total_ht": 200.00,
+      "total_tva": 38.00,
+      "total_ttc": 238.00,
+      "net_payer": 239.00,
+      "user_id": 1,
+      "station_id": 1,
+      "type_document_id": 1,
+      "statut_id": 3,
+      "statut": {
+        "id": 3,
+        "titre": "Validé",
+        "description": "Document validé"
+      },
+      "typeDocument": {
+        "id": 1,
+        "titre": "FACTURE",
+        "description": "Document de facturation"
+      },
+      "lignesDocument": [...],
+      "projets": [...],
+      "entreprises": [...],
+      "coordonneesBancaires": [...]
+    },
+    "ancien_statut_id": 1,
+    "nouveau_statut_id": 3,
+    "nouveau_statut": {
+      "id": 3,
+      "titre": "Validé"
+    }
+  }
+}
+            </div>
+
+            <h4>Erreurs possibles :</h4>
+            <div class="error">
+                <strong>400 Bad Request</strong> - Champs obligatoires manquants<br><br>
+{
+  "success": false,
+  "message": "Les champs statut_id et station_id sont obligatoires"
+}
+            </div>
+
+            <div class="error">
+                <strong>403 Forbidden</strong> - Station incorrecte<br><br>
+{
+  "success": false,
+  "message": "Station incorrecte. Le document n'appartient pas à cette station"
+}
+            </div>
+
+            <div class="error">
+                <strong>404 Not Found</strong> - Document non trouvé<br><br>
+{
+  "success": false,
+  "message": "Document non trouvé"
+}
+            </div>
+
+            <div class="error">
+                <strong>404 Not Found</strong> - Statut de document non trouvé<br><br>
+{
+  "success": false,
+  "message": "Statut de document non trouvé"
+}
+            </div>
+
+            <div class="note">
+                <strong>💡 Note :</strong> Cette méthode est optimisée pour changer uniquement le statut d'un document. Elle est plus rapide que la méthode PUT complète et ne nécessite pas de fournir toutes les données du document. Le <code>station_id</code> est requis pour vérifier que le document appartient bien à la station indiquée (sécurité supplémentaire).
+            </div>
+        </div>
+
+        <!-- 5. Documents par Statut et Type -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Documents par Statut et Type</h3>
+            <div class="url">GET /api/documents/statut/:statut_id/:type_document_id</div>
+            <p>Récupère les documents filtrés par statut et type de document.</p>
+            
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents/statut/3/1?page=1&limit=5&station_id=1</div>
+        </div>
+
+        <!-- 6. Documents par Station et Type -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Documents par Station et Type</h3>
+            <div class="url">GET /api/documents/station/:station_id/:type_document_id</div>
+            <p>Récupère les documents filtrés par station et type de document.</p>
+            
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents/station/1/1?page=1&limit=5&statut_id=3</div>
+        </div>
+
+        <!-- 7. Nombre de Documents par Type -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Nombre de Documents par Type</h3>
+            <div class="url">GET /api/documents/count-by-type</div>
+            <p>Récupère le nombre de documents par type de document.</p>
+            
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents/count-by-type</div>
+
+            <h4>Réponse de succès (200) :</h4>
+            <div class="response">
+{
+  "success": true,
+  "message": "Nombre de documents par type récupéré avec succès",
+  "data": {
+    "counts_by_type": [
+      {
+        "type_document_id": 1,
+        "titre": "DEVIS",
+        "description": "Document de devis",
+        "count": 10
+      },
+      {
+        "type_document_id": 2,
+        "titre": "FACTURE",
+        "description": "Document de facturation",
+        "count": 25
+      },
+      {
+        "type_document_id": 3,
+        "titre": "COMMANDE CLIENT",
+        "description": "Commande client",
+        "count": 15
+      }
+    ],
+    "total_documents": 50,
+    "total_types": 3
+  }
+}
+            </div>
+        </div>
+
+        <!-- 8. Nombre de Documents par Type avec Filtres -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Nombre de Documents par Type avec Filtres</h3>
+            <div class="url">GET /api/documents/count-by-type/filtered</div>
+            <p>Récupère le nombre de documents par type avec filtres.</p>
+            
+            <h4>Paramètres de requête :</h4>
+            <table class="param-table">
+                <tr>
+                    <th>Paramètre</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>station_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par station</td>
+                </tr>
+                <tr>
+                    <td>statut_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par statut</td>
+                </tr>
+                <tr>
+                    <td>user_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par utilisateur</td>
+                </tr>
+                <tr>
+                    <td>date_from</td>
+                    <td>string</td>
+                    <td>Filtrer par date de début (YYYY-MM-DD)</td>
+                </tr>
+                <tr>
+                    <td>date_to</td>
+                    <td>string</td>
+                    <td>Filtrer par date de fin (YYYY-MM-DD)</td>
+                </tr>
+            </table>
+
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents/count-by-type/filtered?station_id=1&statut_id=3&date_from=2024-01-01</div>
+        </div>
+
+        <!-- 9. Nombre de Documents par Statut pour Station et Type -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Nombre de Documents par Statut pour Station et Type</h3>
+            <div class="url">GET /api/documents/count-by-statut/:station_id/:type_document_id</div>
+            <p>Récupère le nombre de documents par statut pour une station et un type de document donnés.</p>
+            
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents/count-by-statut/1/1</div>
+
+            <h4>Réponse de succès (200) :</h4>
+            <div class="response">
+{
+  "success": true,
+  "message": "Nombre de documents par statut pour la station 1 et le type \"FACTURE\" récupéré avec succès",
+  "data": {
+    "station_id": 1,
+    "type_document": {
+      "id": 1,
+      "titre": "FACTURE",
+      "description": "Document de facturation"
+    },
+    "counts_by_statut": [
+      {
+        "statut_id": 1,
+        "titre": "Brouillon",
+        "description": "Document en cours de création",
+        "couleur": "#6c757d",
+        "count": 10
+      },
+      {
+        "statut_id": 2,
+        "titre": "En attente",
+        "description": "Document en attente de validation",
+        "couleur": "#ffc107",
+        "count": 15
+      },
+      {
+        "statut_id": 3,
+        "titre": "Validé",
+        "description": "Document validé",
+        "couleur": "#28a745",
+        "count": 25
+      },
+      {
+        "statut_id": 4,
+        "titre": "Annulé",
+        "description": "Document annulé",
+        "couleur": "#dc3545",
+        "count": 5
+      }
+    ],
+    "total_documents": 55,
+    "total_statuts": 4
+  }
+}
+            </div>
+        </div>
+
+        <!-- 10. Nombre de Documents par Statut avec Filtres -->
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Nombre de Documents par Statut avec Filtres</h3>
+            <div class="url">GET /api/documents/count-by-statut/:station_id/:type_document_id/filtered</div>
+            <p>Récupère le nombre de documents par statut avec filtres supplémentaires.</p>
+            
+            <h4>Paramètres de requête :</h4>
+            <table class="param-table">
+                <tr>
+                    <th>Paramètre</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>user_id</td>
+                    <td>integer</td>
+                    <td>Filtrer par utilisateur</td>
+                </tr>
+                <tr>
+                    <td>date_from</td>
+                    <td>string</td>
+                    <td>Filtrer par date de début (YYYY-MM-DD)</td>
+                </tr>
+                <tr>
+                    <td>date_to</td>
+                    <td>string</td>
+                    <td>Filtrer par date de fin (YYYY-MM-DD)</td>
+                </tr>
+            </table>
+
+            <h4>Exemple de requête :</h4>
+            <div class="url">GET /api/documents/count-by-statut/1/1/filtered?user_id=1&date_from=2024-01-01</div>
+        </div>
+
+        <h2>⚠️ Codes d'Erreur</h2>
+
+        <div class="error">
+            <h4>400 - Bad Request</h4>
+            <div class="json-example">
+{
+  "success": false,
+  "message": "Les champs user_id, type_document_id et statut_id sont obligatoires"
+}
+            </div>
+        </div>
+
+        <div class="error">
+            <h4>404 - Not Found</h4>
+            <div class="json-example">
+{
+  "success": false,
+  "message": "Document non trouvé"
+}
+            </div>
+        </div>
+
+        <div class="error">
+            <h4>500 - Internal Server Error</h4>
+            <div class="json-example">
+{
+  "success": false,
+  "message": "Erreur lors de la création du document",
+  "error": "Détails de l'erreur en mode développement"
+}
+            </div>
+        </div>
+
+        <h2>📋 Types de Documents Disponibles</h2>
+        <div class="success">
+            <ul>
+                <li><strong>DEVIS</strong> - Document de devis</li>
+                <li><strong>COMMANDE CLIENT</strong> - Commande client</li>
+                <li><strong>BON DE SORTIE</strong> - Bon de sortie</li>
+                <li><strong>BON DE LIVRAISON</strong> - Bon de livraison</li>
+                <li><strong>FACTURE</strong> - Document de facturation</li>
+                <li><strong>COMMANDE FOURNISSEUR</strong> - Commande fournisseur</li>
+                <li><strong>BON RECEPTION</strong> - Bon de réception</li>
+                <li><strong>FACTURE FOURNISSEUR</strong> - Facture fournisseur</li>
+            </ul>
+        </div>
+
+        <h2>📊 Statuts de Documents Disponibles</h2>
+        <div class="success">
+            <ul>
+                <li><strong>Brouillon</strong> - Document en cours de création</li>
+                <li><strong>En attente</strong> - Document en attente de validation</li>
+                <li><strong>Validé</strong> - Document validé</li>
+                <li><strong>Envoyé</strong> - Document envoyé au client</li>
+                <li><strong>Payé</strong> - Document payé</li>
+                <li><strong>Annulé</strong> - Document annulé</li>
+                <li><strong>En retard</strong> - Document en retard de paiement</li>
+            </ul>
+        </div>
+
+        <h2>💡 Notes Importantes</h2>
+        <div class="note">
+            <ul>
+                <li>La référence externe (<code>ref_externe</code>) est générée automatiquement au format <code>DOC-YY-ID</code></li>
+                <li>Les totaux sont calculés automatiquement à partir des lignes de document</li>
+                <li>Les clients et fournisseurs sont optionnels lors de la création</li>
+                <li>Toutes les routes de récupération supportent la pagination</li>
+                <li>Les filtres peuvent être combinés pour des requêtes complexes</li>
+                <li>Les transactions sont utilisées pour garantir l'intégrité des données</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

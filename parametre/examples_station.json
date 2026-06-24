@@ -1,0 +1,52 @@
+{
+  "label": "Station Principale",
+  "client_id": 1,
+  "station_id": 8,
+  "logo": "https://example.com/logo.png",
+  "nom_entreprise": "Mon Entreprise",
+  "matricule_fiscale": "123456789",
+  "site_web": "https://example.com",
+  "adresses": [
+    {
+      "pays": "Tunisie",
+      "region": "Tunis",
+      "code_postal": "1000",
+      "adresse": "123 Rue de la République"
+    },
+    {
+      "pays": "Tunisie",
+      "region": "Sfax",
+      "code_postal": "3000",
+      "adresse": "456 Avenue Habib Bourguiba"
+    }
+  ],
+  "coordonnees": [
+    {
+      "prenom": "Ahmed",
+      "nom": "Ben Ali",
+      "email": "ahmed.benali@example.com",
+      "telephone": [
+        {
+          "type": "mobile",
+          "numero": "+216 12 345 678"
+        },
+        {
+          "type": "bureau",
+          "numero": "+216 71 234 567"
+        }
+      ]
+    },
+    {
+      "prenom": "Fatma",
+      "nom": "Trabelsi",
+      "email": "fatma.trabelsi@example.com",
+      "telephone": [
+        {
+          "type": "mobile",
+          "numero": "+216 98 765 432"
+        }
+      ]
+    }
+  ]
+}
+

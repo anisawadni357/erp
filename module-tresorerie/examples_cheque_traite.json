@@ -1,0 +1,174 @@
+{
+  "examples": {
+    "create_cheque_traite": {
+      "description": "Exemple pour créer un chèque/traite",
+      "method": "POST",
+      "url": "/api/tresorerie/cheques-traites",
+      "body": {
+        "type_operation": "recu",
+        "type": "cheque",
+        "client_id": 180,
+        "solde_type": "primaire",
+        "numero_cheque": "CHQ-2026-001",
+        "contact": "Contact du client",
+        "porteur": "Nom du porteur",
+        "banque_id": 1,
+        "date_paiement": "2026-01-26",
+        "date_echeance": "2026-02-26",
+        "date_reglement": null,
+        "note": "Note additionnelle sur le chèque",
+        "montant": "1500.00",
+        "statut": "en_attente",
+        "tresorerie_id": null,
+        "station_id": 8,
+        "user_id": 4
+      }
+    },
+    "create_traite": {
+      "description": "Exemple pour créer une traite",
+      "method": "POST",
+      "url": "/api/tresorerie/cheques-traites",
+      "body": {
+        "type_operation": "emis",
+        "type": "traite",
+        "client_id": 181,
+        "solde_type": "secondaire",
+        "numero_cheque": "TRT-2026-001",
+        "contact": null,
+        "porteur": null,
+        "banque_id": 2,
+        "date_paiement": "2026-01-26",
+        "date_echeance": "2026-03-26",
+        "date_reglement": null,
+        "note": "Traite émise pour paiement",
+        "montant": "2500.50",
+        "statut": "en_attente",
+        "tresorerie_id": null,
+        "station_id": 8,
+        "user_id": 4
+      }
+    },
+    "get_all_cheques_traites": {
+      "description": "Exemple pour récupérer tous les chèques/traites avec pagination",
+      "method": "GET",
+      "url": "/api/tresorerie/cheques-traites",
+      "query_params": {
+        "page": 1,
+        "limit": 10,
+        "station_id": 8,
+        "type_operation": "recu",
+        "type": "cheque",
+        "statut": "en_attente"
+      },
+      "example_urls": [
+        "/api/tresorerie/cheques-traites?page=1&limit=10",
+        "/api/tresorerie/cheques-traites?station_id=8&type_operation=recu",
+        "/api/tresorerie/cheques-traites?client_id=180&statut=en_attente",
+        "/api/tresorerie/cheques-traites?date_paiement_from=2026-01-01&date_paiement_to=2026-01-31",
+        "/api/tresorerie/cheques-traites?numero_cheque=CHQ-2026"
+      ]
+    },
+    "get_cheque_traite_by_id": {
+      "description": "Exemple pour récupérer un chèque/traite par ID",
+      "method": "GET",
+      "url": "/api/tresorerie/cheques-traites/1"
+    },
+    "delete_cheque_traite": {
+      "description": "Exemple pour supprimer un chèque/traite",
+      "method": "DELETE",
+      "url": "/api/tresorerie/cheques-traites/1"
+    },
+    "response_example": {
+      "description": "Exemple de réponse pour GET /cheques-traites/:id",
+      "success": true,
+      "data": {
+        "id": 1,
+        "type_operation": "recu",
+        "type": "cheque",
+        "client": [
+          {
+            "id": 180,
+            "nom_client": "Nom du client"
+          }
+        ],
+        "solde_type": "primaire",
+        "numero_cheque": "CHQ-2026-001",
+        "contact": "Contact du client",
+        "porteur": "Nom du porteur",
+        "banque_id": 1,
+        "date_paiement": "2026-01-26",
+        "date_echeance": "2026-02-26",
+        "date_reglement": null,
+        "note": "Note additionnelle sur le chèque",
+        "montant": "1500.00",
+        "statut": "en_attente",
+        "tresorerie": null,
+        "tresorerie_id": null
+      }
+    }
+  },
+  "notes": {
+    "api_get_all": {
+      "endpoint": "GET /api/tresorerie/cheques-traites",
+      "filtres_disponibles": [
+        "page (numéro de page, défaut: 1)",
+        "limit (nombre d'éléments par page, défaut: 10)",
+        "station_id",
+        "type_operation (emis ou recu)",
+        "type (cheque ou traite)",
+        "statut (actif, annule, valide, en_attente, en_cours, payé, non_payé, rejete)",
+        "client_id",
+        "banque_id",
+        "solde_type (primaire ou secondaire)",
+        "date_paiement_from (format: YYYY-MM-DD)",
+        "date_paiement_to (format: YYYY-MM-DD)",
+        "date_echeance_from (format: YYYY-MM-DD)",
+        "date_echeance_to (format: YYYY-MM-DD)",
+        "numero_cheque (recherche partielle avec LIKE)"
+      ],
+      "reponse": {
+        "success": true,
+        "data": {
+          "cheques_traites": "[]",
+          "pagination": {
+            "total": "nombre total",
+            "page": "page actuelle",
+            "limit": "limite par page",
+            "pages": "nombre total de pages"
+          }
+        }
+      }
+    },
+    "champs_obligatoires": [
+      "type_operation (emis ou recu)",
+      "type (cheque ou traite)",
+      "numero_cheque",
+      "date_paiement",
+      "montant",
+      "station_id",
+      "user_id"
+    ],
+    "champs_optionnels": [
+      "client_id",
+      "solde_type (primaire ou secondaire)",
+      "contact",
+      "porteur",
+      "banque_id",
+      "date_echeance",
+      "date_reglement",
+      "note",
+      "statut (actif, annule, valide, en_attente, en_cours, payé, non_payé, rejete)",
+      "tresorerie_id"
+    ],
+    "statuts_possibles": [
+      "actif",
+      "annule",
+      "valide",
+      "en_attente",
+      "en_cours",
+      "payé",
+      "non_payé",
+      "rejete"
+    ]
+  }
+}

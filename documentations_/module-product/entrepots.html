@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation API - Entrepôts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .section { background: white; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .section-header { background: #f8f9fa; padding: 20px; border-bottom: 1px solid #e9ecef; }
+        .section-header h2 { color: #495057; font-size: 1.8em; }
+        .section-content { padding: 30px; }
+        .endpoint { background: #f8f9fa; border-left: 4px solid #007bff; padding: 20px; margin-bottom: 20px; border-radius: 0 5px 5px 0; }
+        .method { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em; margin-right: 10px; }
+        .get { background: #28a745; color: white; }
+        .post { background: #007bff; color: white; }
+        .put { background: #ffc107; color: black; }
+        .patch { background: #6b7280; color: white; }
+        .url { font-family: 'Courier New', monospace; background: #e9ecef; padding: 10px; border-radius: 5px; margin: 10px 0; word-break: break-all; }
+        .description { margin: 15px 0; color: #6c757d; }
+        .params { margin: 15px 0; }
+        .param { display: flex; margin-bottom: 10px; padding: 10px; background: white; border-radius: 5px; border: 1px solid #e9ecef; }
+        .param-name { font-weight: bold; min-width: 140px; color: #007bff; }
+        .param-type { min-width: 120px; color: #6c757d; font-style: italic; }
+        .param-desc { flex: 1; }
+        .example { background: #2d3748; color: #e2e8f0; padding: 20px; border-radius: 5px; margin: 15px 0; overflow-x: auto; }
+        .example pre { margin: 0; }
+        .response { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 15px; margin: 15px 0; }
+        .response-header { font-weight: bold; color: #495057; margin-bottom: 10px; }
+        .status-code { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; margin-right: 10px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .toc { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .toc h3 { color: #495057; margin-bottom: 15px; }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 8px; }
+        .toc a { color: #007bff; text-decoration: none; padding: 5px 10px; border-radius: 5px; display: block; transition: background-color 0.3s; }
+        .toc a:hover { background-color: #e9ecef; }
+        .info-box { background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 5px; padding: 15px; margin: 20px 0; }
+        .info-box h4 { color: #0c5460; margin-bottom: 10px; }
+        .info-box p { color: #0c5460; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 API Entrepôts</h1>
+            <p>Service Module-Product - Gestion des Entrepôts</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table des Matières</h3>
+            <ul>
+                <li><a href="#overview">Vue d'ensemble</a></li>
+                <li><a href="#endpoints">Endpoints</a></li>
+                <li><a href="#models">Modèles de Données</a></li>
+                <li><a href="#constraints">Contraintes & Validation</a></li>
+                <li><a href="#examples">Exemples d'Utilisation</a></li>
+                <li><a href="#errors">Gestion des Erreurs</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="overview">
+            <div class="section-header"><h2>🔍 Vue d'ensemble</h2></div>
+            <div class="section-content">
+                <p>API de gestion des entrepôts. Création, mise à jour, récupération par station et par ID.</p>
+                <h3>Base URL</h3>
+                <div class="url">http://localhost:3004/api/products/gestion-entrepots</div>
+            </div>
+        </div>
+
+        <div class="section" id="endpoints">
+            <div class="section-header"><h2>🚀 Endpoints</h2></div>
+            <div class="section-content">
+                <div class="endpoint">
+                    <h3><span class="method post">POST</span> Créer un entrepôt</h3>
+                    <div class="url">POST /api/products/gestion-entrepots</div>
+                    <div class="description">Crée un nouvel entrepôt avec tous les champs obligatoires.</div>
+                    <div class="example"><pre>{
+  "nom": "Entrepôt Principal",
+  "adresse": "123 Rue de la Logistique, Zone Industrielle",
+  "ville": "Paris",
+  "code_postal": "75001",
+  "pays": "France",
+  "client_id": 1,
+  "station_id": 1
+}</pre></div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Lister entrepôts par station</h3>
+                    <div class="url">GET /api/products/gestion-entrepots/station/:station_id?page=1&limit=10</div>
+                    <div class="description">Retourne les entrepôts d'une station avec pagination.</div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method get">GET</span> Détails entrepôt</h3>
+                    <div class="url">GET /api/products/gestion-entrepots/:id</div>
+                    <div class="description">Retourne un entrepôt par son ID.</div>
+                </div>
+
+                <div class="endpoint">
+                    <h3><span class="method put">PUT</span> Mettre à jour entrepôt</h3>
+                    <div class="url">PUT /api/products/gestion-entrepots/:id</div>
+                    <div class="description">Met à jour un entrepôt existant avec tous les champs obligatoires.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="models">
+            <div class="section-header"><h2>📊 Modèles de Données</h2></div>
+            <div class="section-content">
+                <h3>Entrepot</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">id</div><div class="param-type">Integer</div><div class="param-desc">Auto-increment, clé primaire</div></div>
+                    <div class="param"><div class="param-name">nom</div><div class="param-type">String(255)</div><div class="param-desc">Requis, 1-255 caractères</div></div>
+                    <div class="param"><div class="param-name">adresse</div><div class="param-type">Text</div><div class="param-desc">Requis, texte non vide</div></div>
+                    <div class="param"><div class="param-name">ville</div><div class="param-type">String(100)</div><div class="param-desc">Requis, 1-100 caractères</div></div>
+                    <div class="param"><div class="param-name">code_postal</div><div class="param-type">String(20)</div><div class="param-desc">Requis, 1-20 caractères</div></div>
+                    <div class="param"><div class="param-name">pays</div><div class="param-type">String(100)</div><div class="param-desc">Requis, 1-100 caractères</div></div>
+                    <div class="param"><div class="param-name">client_id</div><div class="param-type">Integer</div><div class="param-desc">Requis, entier positif</div></div>
+                    <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">Requis, entier positif</div></div>
+                    <div class="param"><div class="param-name">created_at</div><div class="param-type">DateTime</div><div class="param-desc">Auto-généré</div></div>
+                    <div class="param"><div class="param-name">updated_at</div><div class="param-type">DateTime</div><div class="param-desc">Auto-généré</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="constraints">
+            <div class="section-header"><h2>✅ Contraintes & Validation</h2></div>
+            <div class="section-content">
+                <ul>
+                    <li>Champs obligatoires : nom, adresse, ville, code_postal, pays, client_id, station_id</li>
+                    <li>nom : 1-255 caractères, non vide</li>
+                    <li>adresse : texte non vide</li>
+                    <li>ville : 1-100 caractères, non vide</li>
+                    <li>code_postal : 1-20 caractères, non vide</li>
+                    <li>pays : 1-100 caractères, non vide</li>
+                    <li>client_id, station_id : entiers positifs requis</li>
+                    <li>Index sur client_id, station_id et nom pour optimiser les requêtes</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="examples">
+            <div class="section-header"><h2>💡 Exemples</h2></div>
+            <div class="section-content">
+                <div class="example"><pre># Créer un entrepôt
+POST http://localhost:3004/api/products/gestion-entrepots
+Content-Type: application/json
+
+{
+  "nom": "Entrepôt Principal",
+  "adresse": "123 Rue de la Logistique, Zone Industrielle",
+  "ville": "Paris",
+  "code_postal": "75001",
+  "pays": "France",
+  "client_id": 1,
+  "station_id": 1
+}</pre></div>
+
+                <div class="example"><pre># Créer un entrepôt avec adresse complète
+POST http://localhost:3004/api/products/gestion-entrepots
+Content-Type: application/json
+
+{
+  "nom": "Entrepôt Secondaire",
+  "adresse": "456 Avenue du Commerce, Bâtiment B, Étage 2, Porte 201",
+  "ville": "Lyon",
+  "code_postal": "69001",
+  "pays": "France",
+  "client_id": 2,
+  "station_id": 1
+}</pre></div>
+
+                <div class="example"><pre># Mettre à jour un entrepôt
+PUT http://localhost:3004/api/products/gestion-entrepots/1
+Content-Type: application/json
+
+{
+  "nom": "Entrepôt Principal - Mise à jour",
+  "adresse": "123 Rue de la Logistique, Zone Industrielle, Bâtiment A",
+  "ville": "Paris",
+  "code_postal": "75001",
+  "pays": "France",
+  "client_id": 1,
+  "station_id": 1
+}</pre></div>
+
+                <div class="example"><pre># Lister les entrepôts d'une station
+GET http://localhost:3004/api/products/gestion-entrepots/station/1?page=1&limit=10</pre></div>
+
+                <div class="example"><pre># Récupérer un entrepôt par ID
+GET http://localhost:3004/api/products/gestion-entrepots/1</pre></div>
+            </div>
+        </div>
+
+        <div class="section" id="errors">
+            <div class="section-header"><h2>❌ Gestion des Erreurs</h2></div>
+            <div class="section-content">
+                <div class="response"><div class="response-header"><span class="status-code error">400 Bad Request</span> Validation</div><pre>{ "message":"Validation échouée", "errors":["nom invalide (requis, 1-255 caractères)", "client_id invalide (entier positif requis)"] }</pre></div>
+                <div class="response"><div class="response-header"><span class="status-code error">404 Not Found</span> Entrepôt introuvable</div><pre>{ "message":"Entrepôt introuvable" }</pre></div>
+                <div class="response"><div class="response-header"><span class="status-code error">500 Internal Server Error</span> Erreur serveur</div><pre>{ "message":"Erreur serveur", "error":"..." }</pre></div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h4>ℹ️ Note importante</h4>
+            <p>Cette API ne propose pas de fonctionnalité de suppression d'entrepôts pour des raisons de sécurité et d'intégrité des données. Les entrepôts sont liés aux informations logistiques des produits.</p>
+        </div>
+    </div>
+</body>
+</html>
+

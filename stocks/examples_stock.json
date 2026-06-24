@@ -1,0 +1,72 @@
+{
+  "examples": {
+    "create_or_update_stock": {
+      "description": "Exemple pour créer ou mettre à jour un stock",
+      "method": "POST",
+      "url": "/api/stock",
+      "body": {
+        "entrepot_id": 1,
+        "product_id": 1,
+        "quantity": "500.00",
+        "station_id": 8,
+        "user_id": 4
+      }
+    },
+    "set_stock_quantity": {
+      "description": "Exemple pour définir directement la quantité du stock (remplace la valeur, ne l'incrémente pas). Si le stock était à 10 et vous entrez 6, le stock sera 6 (pas 16).",
+      "method": "POST",
+      "url": "/api/stock/set-quantity",
+      "body": {
+        "entrepot_id": 1,
+        "product_id": 1,
+        "quantity": "6.00",
+        "station_id": 8,
+        "user_id": 4
+      },
+      "note": "Cette API remplace la quantité existante par la nouvelle valeur. Utilisez /api/stock pour créer/mettre à jour normalement."
+    },
+    "get_all_stocks": {
+      "description": "Liste : station_id et user_id obligatoires en query",
+      "method": "GET",
+      "url": "/api/stock?page=1&limit=10&station_id=8&user_id=4",
+      "query_params": {
+        "page": 1,
+        "limit": 10,
+        "station_id": 8,
+        "user_id": 4,
+        "entrepot_id": 1,
+        "product_id": 1
+      }
+    },
+    "get_stock_by_id": {
+      "description": "Détail : station_id et user_id obligatoires en query (doivent matcher la ligne)",
+      "method": "GET",
+      "url": "/api/stock/1?station_id=8&user_id=4"
+    },
+    "get_stocks_by_entrepot": {
+      "description": "Par entrepôt : station_id et user_id obligatoires en query",
+      "method": "GET",
+      "url": "/api/stock/entrepot/1?page=1&limit=10&station_id=8&user_id=4"
+    },
+    "get_stocks_by_product": {
+      "description": "Par produit : station_id et user_id obligatoires en query",
+      "method": "GET",
+      "url": "/api/stock/product/1?page=1&limit=10&station_id=8&user_id=4"
+    },
+    "update_stock": {
+      "description": "Exemple pour mettre à jour un stock",
+      "method": "PUT",
+      "url": "/api/stock/1",
+      "body": {
+        "quantity": "750.00",
+        "station_id": 8,
+        "user_id": 4
+      }
+    },
+    "delete_stock": {
+      "description": "Suppression : station_id et user_id obligatoires en query",
+      "method": "DELETE",
+      "url": "/api/stock/1?station_id=8&user_id=4"
+    }
+  }
+}

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation API - Unités</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .section { background: white; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .section-header { background: #f8f9fa; padding: 20px; border-bottom: 1px solid #e9ecef; }
+        .section-header h2 { color: #495057; font-size: 1.8em; }
+        .section-content { padding: 30px; }
+        .endpoint { background: #f8f9fa; border-left: 4px solid #007bff; padding: 20px; margin-bottom: 20px; border-radius: 0 5px 5px 0; }
+        .method { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em; margin-right: 10px; }
+        .get { background: #28a745; color: white; }
+        .post { background: #007bff; color: white; }
+        .put { background: #ffc107; color: black; }
+        .delete { background: #dc3545; color: white; }
+        .url { font-family: 'Courier New', monospace; background: #e9ecef; padding: 10px; border-radius: 5px; margin: 10px 0; word-break: break-all; }
+        .description { margin: 15px 0; color: #6c757d; }
+        .params { margin: 15px 0; }
+        .param { display: flex; margin-bottom: 10px; padding: 10px; background: white; border-radius: 5px; border: 1px solid #e9ecef; }
+        .param-name { font-weight: bold; min-width: 120px; color: #007bff; }
+        .param-type { min-width: 80px; color: #6c757d; font-style: italic; }
+        .param-desc { flex: 1; }
+        .example { background: #2d3748; color: #e2e8f0; padding: 20px; border-radius: 5px; margin: 15px 0; overflow-x: auto; }
+        .example pre { margin: 0; }
+        .response { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 5px; padding: 15px; margin: 15px 0; }
+        .response-header { font-weight: bold; color: #495057; margin-bottom: 10px; }
+        .status-code { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; margin-right: 10px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .toc { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .toc h3 { color: #495057; margin-bottom: 15px; }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 8px; }
+        .toc a { color: #007bff; text-decoration: none; padding: 5px 10px; border-radius: 5px; display: block; transition: background-color 0.3s; }
+        .toc a:hover { background-color: #e9ecef; }
+        .info-box { background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 5px; padding: 15px; margin: 20px 0; }
+        .info-box h4 { color: #0c5460; margin-bottom: 10px; }
+        .info-box p { color: #0c5460; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 API Documentation</h1>
+            <p>Service Paramètre - Gestion des Unités</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table des Matières</h3>
+            <ul>
+                <li><a href="#overview">Vue d'ensemble</a></li>
+                <li><a href="#endpoints">Endpoints</a></li>
+                <li><a href="#models">Modèles de Données</a></li>
+                <li><a href="#examples">Exemples d'Utilisation</a></li>
+                <li><a href="#errors">Gestion des Erreurs</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="overview">
+            <div class="section-header">
+                <h2>🔍 Vue d'ensemble</h2>
+            </div>
+            <div class="section-content">
+                <p>L'API des unités permet de gérer les unités associées aux stations dans le système ERP. Cette API suit les principes de l'architecture microservices et ne contient pas de contraintes de clés étrangères.</p>
+                <div class="info-box">
+                    <h4>ℹ️ Architecture Microservices</h4>
+                    <p>Cette API ne contient pas de clés étrangères vers d'autres services. La validation des stations et utilisateurs se fait via des appels API inter-services.</p>
+                </div>
+                <h3>Base URL</h3>
+                <div class="url">http://192.168.1.14:4000/api/settings/unite</div>
+                <h3>Authentification</h3>
+                <p>Actuellement, aucune authentification n'est requise pour accéder à cette API.</p>
+            </div>
+        </div>
+
+        <div class="section" id="endpoints">
+            <div class="section-header">
+                <h2>🚀 Endpoints</h2>
+            </div>
+            <div class="section-content">
+
+                <div class="endpoint">
+                    <h3>
+                        <span class="method get">GET</span>
+                        Récupérer les unités par station
+                    </h3>
+                    <div class="url">GET /api/settings/unite/:station_id</div>
+                    <div class="description">Récupère toutes les unités associées à une station spécifique.</div>
+                    <div class="params">
+                        <h4>Paramètres de l'URL</h4>
+                        <div class="param">
+                            <div class="param-name">station_id</div>
+                            <div class="param-type">Integer</div>
+                            <div class="param-desc">ID de la station (obligatoire)</div>
+                        </div>
+                    </div>
+                    <div class="example"><pre>GET /api/settings/unite/1</pre></div>
+                    <div class="response">
+                        <div class="response-header"><span class="status-code success">200 OK</span> Réponse en cas de succès</div>
+<pre>{
+  "success": true,
+  "unites": [
+    {
+      "id": 1,
+      "station_id": 1,
+      "user_id": 1,
+      "libelle": "Unité Test",
+      "created_at": "2024-01-01T10:00:00.000Z",
+      "updated_at": "2024-01-01T10:00:00.000Z"
+    }
+  ],
+  "count": 1,
+  "filters": { "station_id": 1 }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <h3>
+                        <span class="method get">GET</span>
+                        Récupérer les unités par utilisateur et station
+                    </h3>
+                    <div class="url">GET /api/settings/unite/:user_id/:station_id</div>
+                    <div class="description">Récupère toutes les unités associées à un utilisateur et une station spécifiques.</div>
+                    <div class="params">
+                        <h4>Paramètres de l'URL</h4>
+                        <div class="param">
+                            <div class="param-name">user_id</div>
+                            <div class="param-type">Integer</div>
+                            <div class="param-desc">ID de l'utilisateur (obligatoire)</div>
+                        </div>
+                        <div class="param">
+                            <div class="param-name">station_id</div>
+                            <div class="param-type">Integer</div>
+                            <div class="param-desc">ID de la station (obligatoire)</div>
+                        </div>
+                    </div>
+                    <div class="example"><pre>GET /api/settings/unite/1/2</pre></div>
+                    <div class="response">
+                        <div class="response-header"><span class="status-code success">200 OK</span> Réponse en cas de succès</div>
+<pre>{
+  "success": true,
+  "unites": [
+    {
+      "id": 1,
+      "station_id": 2,
+      "user_id": 1,
+      "libelle": "Unité Test",
+      "created_at": "2024-01-01T10:00:00.000Z",
+      "updated_at": "2024-01-01T10:00:00.000Z"
+    }
+  ],
+  "count": 1,
+  "filters": { "user_id": 1, "station_id": 2 }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <h3>
+                        <span class="method post">POST</span>
+                        Créer une nouvelle unité
+                    </h3>
+                    <div class="url">POST /api/settings/unite</div>
+                    <div class="description">Crée une nouvelle unité pour une station et un utilisateur donnés.</div>
+                    <div class="params">
+                        <h4>Corps de la requête (JSON)</h4>
+                        <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">ID de la station (obligatoire)</div></div>
+                        <div class="param"><div class="param-name">user_id</div><div class="param-type">Integer</div><div class="param-desc">ID de l'utilisateur (obligatoire)</div></div>
+                        <div class="param"><div class="param-name">libelle</div><div class="param-type">String</div><div class="param-desc">Libellé de l'unité (obligatoire, max 255 caractères)</div></div>
+                    </div>
+                    <div class="example"><pre>POST /api/settings/unite
+Content-Type: application/json
+
+{
+  "station_id": 1,
+  "user_id": 1,
+  "libelle": "Nouvelle unité"
+}</pre></div>
+                    <div class="response">
+                        <div class="response-header"><span class="status-code success">200 OK</span> Réponse en cas de succès</div>
+<pre>{
+  "success": true,
+  "message": "Unité créée avec succès",
+  "unite": {
+    "id": 1,
+    "station_id": 1,
+    "user_id": 1,
+    "libelle": "Nouvelle unité",
+    "created_at": "2024-01-01T10:00:00.000Z",
+    "updated_at": "2024-01-01T10:00:00.000Z"
+  }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <h3>
+                        <span class="method put">PUT</span>
+                        Mettre à jour une unité
+                    </h3>
+                    <div class="url">PUT /api/settings/unite/:id</div>
+                    <div class="description">Met à jour une unité existante. Tous les champs sont optionnels.</div>
+                    <div class="params">
+                        <h4>Paramètres de l'URL</h4>
+                        <div class="param"><div class="param-name">id</div><div class="param-type">Integer</div><div class="param-desc">ID de l'unité à modifier (obligatoire)</div></div>
+                        <h4>Corps de la requête (JSON)</h4>
+                        <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">Nouvel ID de la station (optionnel)</div></div>
+                        <div class="param"><div class="param-name">user_id</div><div class="param-type">Integer</div><div class="param-desc">Nouvel ID de l'utilisateur (optionnel)</div></div>
+                        <div class="param"><div class="param-name">libelle</div><div class="param-type">String</div><div class="param-desc">Nouveau libellé (optionnel, max 255 caractères)</div></div>
+                    </div>
+                    <div class="example"><pre>PUT /api/settings/unite/1
+Content-Type: application/json
+
+{
+  "libelle": "Unité modifiée"
+}</pre></div>
+                    <div class="response">
+                        <div class="response-header"><span class="status-code success">200 OK</span> Réponse en cas de succès</div>
+<pre>{
+  "success": true,
+  "message": "Unité mise à jour",
+  "unite": {
+    "id": 1,
+    "station_id": 1,
+    "user_id": 1,
+    "libelle": "Unité modifiée",
+    "created_at": "2024-01-01T10:00:00.000Z",
+    "updated_at": "2024-01-01T11:00:00.000Z"
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="models">
+            <div class="section-header">
+                <h2>📊 Modèles de Données</h2>
+            </div>
+            <div class="section-content">
+                <h3>Modèle Unité</h3>
+                <div class="params">
+                    <div class="param"><div class="param-name">id</div><div class="param-type">Integer</div><div class="param-desc">Identifiant unique (clé primaire, auto-incrémenté)</div></div>
+                    <div class="param"><div class="param-name">station_id</div><div class="param-type">Integer</div><div class="param-desc">ID de la station associée (obligatoire)</div></div>
+                    <div class="param"><div class="param-name">user_id</div><div class="param-type">Integer</div><div class="param-desc">ID de l'utilisateur propriétaire (obligatoire)</div></div>
+                    <div class="param"><div class="param-name">libelle</div><div class="param-type">String(255)</div><div class="param-desc">Libellé de l'unité (obligatoire, unique par station)</div></div>
+                    <div class="param"><div class="param-name">created_at</div><div class="param-type">Timestamp</div><div class="param-desc">Date de création (automatique)</div></div>
+                    <div class="param"><div class="param-name">updated_at</div><div class="param-type">Timestamp</div><div class="param-desc">Date de dernière modification (automatique)</div></div>
+                </div>
+                <div class="info-box">
+                    <h4>🔑 Contraintes</h4>
+                    <p>• Le libellé doit être unique par station<br>• Aucune contrainte de clé étrangère (architecture microservices)<br>• Les timestamps sont gérés automatiquement par Sequelize</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="examples">
+            <div class="section-header">
+                <h2>💡 Exemples d'Utilisation</h2>
+            </div>
+            <div class="section-content">
+                <h3>JavaScript (Fetch API)</h3>
+                <div class="example"><pre>// Récupérer les unités d'une station
+fetch('http://192.168.1.14:4000/api/settings/unite/1')
+  .then(response => response.json())
+  .then(data => console.log(data));
+
+// Créer une nouvelle unité
+fetch('http://192.168.1.14:4000/api/settings/unite', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ station_id: 1, user_id: 1, libelle: 'Nouvelle unité' })
+})
+.then(response => response.json())
+.then(data => console.log(data));</pre></div>
+
+                <h3>cURL</h3>
+                <div class="example"><pre># Récupérer les unités par station
+curl -X GET "http://192.168.1.14:4000/api/settings/unite/1"
+
+# Récupérer les unités par user et station
+curl -X GET "http://192.168.1.14:4000/api/settings/unite/1/2"
+
+# Créer une unité
+curl -X POST "http://192.168.1.14:4000/api/settings/unite" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "station_id": 1,
+    "user_id": 1,
+    "libelle": "Nouvelle unité"
+  }'
+
+# Modifier une unité
+curl -X PUT "http://192.168.1.14:4000/api/settings/unite/1" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "libelle": "Unité modifiée"
+  }'</pre></div>
+            </div>
+        </div>
+
+        <div class="section" id="errors">
+            <div class="section-header">
+                <h2>❌ Gestion des Erreurs</h2>
+            </div>
+            <div class="section-content">
+                <h3>Codes d'Erreur Communs</h3>
+                <div class="response">
+                    <div class="response-header"><span class="status-code error">400 Bad Request</span> Paramètres manquants ou invalides</div>
+<pre>{
+  "success": false,
+  "message": "station_id est obligatoire"
+}</pre>
+                </div>
+                <div class="response">
+                    <div class="response-header"><span class="status-code error">400 Bad Request</span> Libellé déjà existant</div>
+<pre>{
+  "success": false,
+  "message": "libelle déjà existant"
+}</pre>
+                </div>
+                <div class="response">
+                    <div class="response-header"><span class="status-code error">500 Internal Server Error</span> Erreur serveur</div>
+<pre>{
+  "success": false,
+  "message": "Erreur serveur",
+  "error": "Détails de l'erreur technique"
+}</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+

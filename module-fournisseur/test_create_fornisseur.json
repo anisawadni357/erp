@@ -1,0 +1,33 @@
+{
+  "type": "Individuel",
+  "civilite": "Homme",
+  "nom_prenom": "Pierre Durand",
+  "station_id": 1,
+  "user_id": 1,
+  "identifiant_unique": "FOUR003",
+  "emails": [
+    "pierre.durand@email.com"
+  ],
+  "telephones": [
+    {
+      "type": "mobile",
+      "num_tel": "0987654321",
+      "code_pays": "+33"
+    }
+  ],
+  "adresses": [
+    {
+      "type": "adresse_fac",
+      "pays": "France",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "code_postal": "13001",
+      "adresse": "789 Boulevard de Marseille, Marseille"
+    }
+  ],
+  "information": {
+    "encours_atorise": "10000",
+    "prix_id": 2,
+    "type_date": "mois",
+    "nb_date": 2
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "examples": {
+    "send_document_email_simple": {
+      "method": "POST",
+      "endpoint": "/api/documents/:id/send-email",
+      "description": "Envoyer un document par email (exemple simple)",
+      "url": "POST /api/documents/221/send-email",
+      "body": {
+        "to": "client@example.com"
+      },
+      "response_example": {
+        "success": true,
+        "message": "Email envoyé avec succès",
+        "data": {
+          "document_id": 221,
+          "document_ref": "DOC-26-3413",
+          "recipient": "client@example.com",
+          "messageId": "<message-id@mail.gmail.com>",
+          "accepted": ["client@example.com"],
+          "rejected": []
+        }
+      }
+    },
+    "send_document_email_multiple_recipients": {
+      "method": "POST",
+      "endpoint": "/api/documents/:id/send-email",
+      "description": "Envoyer un document à plusieurs destinataires",
+      "url": "POST /api/documents/221/send-email",
+      "body": {
+        "to": ["client1@example.com", "client2@example.com"],
+        "cc": "manager@example.com",
+        "bcc": "archive@example.com"
+      }
+    },
+    "send_document_email_custom": {
+      "method": "POST",
+      "endpoint": "/api/documents/:id/send-email",
+      "description": "Envoyer un document avec sujet et message personnalisés",
+      "url": "POST /api/documents/221/send-email",
+      "body": {
+        "to": "client@example.com",
+        "cc": "accounting@example.com",
+        "subject": "Votre facture DOC-26-3413",
+        "message": "Bonjour,\n\nVeuillez trouver ci-joint votre facture. Date d'échéance : 30 jours.\n\nCordialement,\nL'équipe comptable"
+      }
+    },
+    "curl_examples": {
+      "simple": "curl -X POST http://localhost:3006/api/documents/221/send-email -H 'Content-Type: application/json' -d '{\"to\":\"client@example.com\"}'",
+      "with_cc": "curl -X POST http://localhost:3006/api/documents/221/send-email -H 'Content-Type: application/json' -d '{\"to\":\"client@example.com\",\"cc\":\"manager@example.com\",\"subject\":\"Votre document\"}'",
+      "with_message": "curl -X POST http://localhost:3006/api/documents/221/send-email -H 'Content-Type: application/json' -d '{\"to\":\"client@example.com\",\"subject\":\"Votre facture\",\"message\":\"Veuillez trouver ci-joint votre facture.\"}'"
+    },
+    "postman_collection": {
+      "info": {
+        "name": "Document Email API",
+        "description": "Collection pour tester l'API d'envoi d'email des documents"
+      },
+      "item": [
+        {
+          "name": "Send Document Email - Simple",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"client@example.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3006/api/documents/221/send-email",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3006",
+              "path": ["api", "documents", "221", "send-email"]
+            }
+          }
+        },
+        {
+          "name": "Send Document Email - With CC and Custom Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"client@example.com\",\n  \"cc\": \"manager@example.com\",\n  \"subject\": \"Votre document DOC-26-3413\",\n  \"message\": \"Bonjour, veuillez trouver ci-joint votre document.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3006/api/documents/221/send-email",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3006",
+              "path": ["api", "documents", "221", "send-email"]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "examples": {
+    "create_fornisseur_simple": {
+      "method": "POST",
+      "url": "http://192.168.1.14:3004/api/fornisseurs",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "Professionnel",
+        "civilite": "Homme",
+        "nom_prenom": "Jean Dupont SARL",
+        "station_id": 1,
+        "user_id": 1,
+        "identifiant_unique": "FOUR001"
+      }
+    },
+    "create_fornisseur_complet": {
+      "method": "POST",
+      "url": "http://192.168.1.14:3004/api/fornisseurs",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "Professionnel",
+        "civilite": "Femme",
+        "nom_prenom": "Marie Martin SA",
+        "station_id": 1,
+        "user_id": 1,
+        "identifiant_unique": "FOUR002",
+        "emails": [
+          "marie.martin@societe.fr",
+          "contact@societe.fr",
+          "comptabilite@societe.fr"
+        ],
+        "telephones": [
+          {
+            "type": "mobile",
+            "num_tel": "+33123456789",
+            "code_pays": "+33"
+          },
+          {
+            "type": "fixe",
+            "num_tel": "0123456789",
+            "code_pays": "+33"
+          }
+        ],
+        "adresses": [
+          {
+            "type": "adresse_fac",
+            "pays": "France",
+            "region": "Île-de-France",
+            "code_postal": "75001",
+            "adresse": "123 Rue de la Paix, Paris"
+          },
+          {
+            "type": "adresse_li",
+            "pays": "France",
+            "region": "Île-de-France",
+            "code_postal": "75002",
+            "adresse": "456 Avenue des Champs, Paris"
+          }
+        ],
+        "information": {
+          "encours_atorise": "50000",
+          "prix_id": 1,
+          "type_date": "jours",
+          "nb_date": 30
+        }
+      }
+    },
+    "get_all_fornisseurs": {
+      "method": "GET",
+      "url": "http://192.168.1.14:3004/api/fornisseurs?page=1&limit=10"
+    },
+    "get_fornisseurs_by_station": {
+      "method": "GET",
+      "url": "http://192.168.1.14:3004/api/fornisseurs/station/1?page=1&limit=10"
+    },
+    "get_archived_fornisseurs": {
+      "method": "GET",
+      "url": "http://192.168.1.14:3004/api/fornisseurs/station/1/archive?page=1&limit=10"
+    },
+    "get_fornisseur_by_id": {
+      "method": "GET",
+      "url": "http://192.168.1.14:3004/api/fornisseurs/1"
+    },
+    "update_fornisseur": {
+      "method": "PUT",
+      "url": "http://192.168.1.14:3004/api/fornisseurs/1",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "Professionnel",
+        "civilite": "Homme",
+        "nom_prenom": "Jean Dupont SARL Modifié",
+        "identifiant_unique": "FOUR001_UPDATED",
+        "emails": [
+          "nouveau@jeandupont.fr",
+          "contact@jeandupont.fr"
+        ],
+        "telephones": [
+          {
+            "type": "mobile",
+            "num_tel": "+33987654321",
+            "code_pays": "+33"
+          }
+        ],
+        "adresses": [
+          {
+            "type": "adresse_fac",
+            "pays": "France",
+            "region": "Île-de-France",
+            "code_postal": "75001",
+            "adresse": "123 Rue de la Paix Modifiée, Paris"
+          }
+        ]
+      }
+    },
+    "archive_fornisseur": {
+      "method": "PATCH",
+      "url": "http://192.168.1.14:3004/api/fornisseurs/1/archive",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "is_archive": true
+      }
+    },
+    "unarchive_fornisseur": {
+      "method": "PATCH",
+      "url": "http://192.168.1.14:3004/api/fornisseurs/1/archive",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "is_archive": false
+      }
+    }
+  }
+}

@@ -1,0 +1,206 @@
+===========================================
+EXEMPLES JSON POUR POSTMAN - CREATE PRODUCT WITH TAXES
+===========================================
+
+1. EXEMPLE COMPLET - Produit avec plusieurs taxes
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Ordinateur portable Dell Inspiron 15",
+  "tva_id": 1,
+  "taxe_id": 1,
+  "prix_unitaires": 899.99,
+  "image": "https://example.com/images/dell-inspiron-15.jpg",
+  "marque_id": 1,
+  "categories_id": 1,
+  "unite_id": 1,
+  "ref_interne": "ORD-DELL-001",
+  "ref_fabricant": "DELL-INSP-15-2024",
+  "description": "Ordinateur portable Dell Inspiron 15 pouces avec processeur Intel i5, 8GB RAM, 256GB SSD.",
+  "station_id": 1,
+  "client_id": 1,
+  "autoriser_vente_stock_vide": false,
+  "result_ht": 899.99,
+  "result_ttc": 1070.99,
+  "produit_avec_numero_serie": true,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Eco-Contribution",
+      "label": "Eco-Taxe",
+      "valeur": 5.50,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_avant_tva": true,
+      "applique_apres_tva": false,
+      "taxe_applique_sur_produits": true,
+      "type": "+",
+      "applique_sur_product": true,
+      "statut": true
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe de Recyclage",
+      "label": "Recyclage",
+      "valeur": 2.00,
+      "valeur_fixe": true,
+      "valeur_pourcentage": false,
+      "applique_avant_tva": false,
+      "applique_apres_tva": true,
+      "taxe_applique_sur_produits": true,
+      "type": "+",
+      "applique_sur_product": true,
+      "statut": true
+    }
+  ]
+}
+
+
+2. EXEMPLE SIMPLE - Produit minimal avec une taxe
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Produit Test avec Taxe",
+  "station_id": 1,
+  "client_id": 1,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Simple",
+      "valeur": 15.00,
+      "type": "+"
+    }
+  ]
+}
+
+
+3. EXEMPLE AVEC TAXE EN POURCENTAGE
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "service",
+  "nom": "Service de Maintenance",
+  "station_id": 1,
+  "client_id": 1,
+  "prix_unitaires": 150.00,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Service (5%)",
+      "valeur": 5.00,
+      "valeur_fixe": false,
+      "valeur_pourcentage": true,
+      "applique_avant_tva": true,
+      "type": "+"
+    }
+  ]
+}
+
+
+4. EXEMPLE AVEC REMISE (TAXE NÉGATIVE)
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Produit avec Remise",
+  "station_id": 1,
+  "client_id": 1,
+  "prix_unitaires": 500.00,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Remise Promotionnelle",
+      "valeur": 10.00,
+      "valeur_pourcentage": true,
+      "type": "-"
+    }
+  ]
+}
+
+
+5. EXEMPLE AVEC PLUSIEURS TAXES (MIXTE)
+===========================================
+POST http://localhost:3004/api/products
+Content-Type: application/json
+
+{
+  "type": "matériel",
+  "nom": "Produit avec Taxes Multiples",
+  "station_id": 1,
+  "client_id": 1,
+  "prix_unitaires": 1000.00,
+  "taxes": [
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Frais de Manutention",
+      "valeur": 10.00,
+      "valeur_fixe": true,
+      "type": "+"
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Remise Fidélité",
+      "valeur": 5.00,
+      "valeur_pourcentage": true,
+      "type": "-"
+    },
+    {
+      "client_id": 1,
+      "station_id": 1,
+      "nom": "Taxe Eco",
+      "valeur": 2.50,
+      "valeur_fixe": true,
+      "applique_apres_tva": true,
+      "type": "+"
+    }
+  ]
+}
+
+
+===========================================
+CHAMPS REQUIS POUR LE PRODUIT
+===========================================
+- type: "matériel" ou "service" (requis)
+- nom: Nom du produit (requis, 1-255 caractères)
+- station_id: ID de la station (requis)
+- client_id: ID du client (requis)
+
+===========================================
+CHAMPS REQUIS POUR CHAQUE TAXE
+===========================================
+- client_id: ID du client (requis)
+- station_id: ID de la station (requis)
+
+Champs optionnels pour les taxes (avec valeurs par défaut):
+- nom: Nom de la taxe
+- label: Label de la taxe
+- valeur: Valeur de la taxe
+- valeur_fixe: true (défaut)
+- valeur_pourcentage: false (défaut)
+- applique_avant_tva: true (défaut)
+- applique_apres_tva: false (défaut)
+- taxe_applique_sur_produits: true (défaut)
+- type: "+" ou "-" (ajout ou soustraction)
+- applique_sur_product: false (défaut)
+- statut: true (défaut)
+- taxes_id: null (optionnel)
+
+
+

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation API - Users (Service Client)</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f5f5f5;color:#333}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .header{background:linear-gradient(135deg,#a855f7,#e879f9);color:#fff;padding:28px;border-radius:12px}
+    .header h1{margin:0 0 6px 0}
+    .card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:20px 0}
+    .title{padding:18px 22px;border-bottom:1px solid #eee;font-size:20px;color:#374151}
+    .content{padding:22px}
+    .endpoint{border-left:4px solid #a855f7;background:#f9fafb;padding:16px;border-radius:6px;margin:14px 0}
+    .method{display:inline-block;padding:4px 10px;border-radius:14px;font-weight:600;font-size:12px;margin-right:8px}
+    .get{background:#10b981;color:#fff}.post{background:#3b82f6;color:#fff}
+    .url{font-family:Consolas,Monaco,monospace;background:#eef2f7;padding:8px 10px;border-radius:6px;margin:8px 0;word-break:break-all}
+    .block{background:#111827;color:#d1d5db;padding:14px;border-radius:8px;overflow:auto}
+    .param{display:flex;gap:12px;padding:10px;background:#fff;border:1px solid #eee;border-radius:8px;margin:8px 0}
+    .param .name{min-width:120px;color:#2563eb;font-weight:600}
+    .param .type{min-width:90px;color:#6b7280;font-style:italic}
+    .resp{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin:10px 0}
+    .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
+    .ok{background:#d1fae5;color:#065f46}.err{background:#fee2e2;color:#991b1b}
+    .info{background:#e0f2fe;border:1px solid #bae6fd;padding:14px;border-radius:8px;color:#0c4a6e}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>API Users</h1>
+      <p>Service Client - Gestion des utilisateurs</p>
+    </div>
+
+    <div class="card">
+      <div class="title">Vue d'ensemble</div>
+      <div class="content">
+        <p>Endpoints exposés par le service client et accessibles via la Gateway.</p>
+        <div class="info">Base URL via gateway: <b>http://192.168.1.14:4000/api/users</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Endpoints</div>
+      <div class="content">
+        <div class="endpoint">
+          <h3><span class="method get get">GET</span> Liste des utilisateurs</h3>
+          <div class="url">GET /api/users/</div>
+          <div class="block"><pre>GET /api/users/</pre></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method post post">POST</span> Créer un utilisateur</h3>
+          <div class="url">POST /api/users/</div>
+          <div class="param"><div class="name">first_name, last_name, email, password</div><div class="type">String</div><div>Obligatoires</div></div>
+          <div class="block"><pre>POST /api/users/
+Content-Type: application/json
+{
+  "first_name":"John",
+  "last_name":"Doe",
+  "email":"john@example.com",
+  "password":"secret"
+}</pre></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method post post">POST</span> Login</h3>
+          <div class="url">POST /api/users/login</div>
+          <div class="param"><div class="name">email, password</div><div class="type">String</div><div>Obligatoires</div></div>
+          <div class="block"><pre>POST /api/users/login
+Content-Type: application/json
+{
+  "email":"john@example.com",
+  "password":"secret"
+}</pre></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method post post">POST</span> Envoyer email de vérification</h3>
+          <div class="url">POST /api/users/email</div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method post post">POST</span> Vérifier code (token)</h3>
+          <div class="url">POST /api/users/veriftoken</div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method post post">POST</span> Créer une station pour l'utilisateur</h3>
+          <div class="url">POST /api/users/create_station</div>
+          <div class="param"><div class="name">titre, nb_employer, user</div><div class="type">Divers</div><div>Body</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

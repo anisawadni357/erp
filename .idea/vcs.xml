@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/client" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/gateway" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/module-client" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/module-document" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/module-fournisseur" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/module-paiement" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/module-parametrage" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/module-tresorerie" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/parametre" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/products" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/stocks" vcs="Git" />
+  </component>
+</project>

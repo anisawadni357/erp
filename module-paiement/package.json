@@ -1,0 +1,34 @@
+{
+  "name": "module-paiement",
+  "version": "1.0.0",
+  "description": "Microservice pour la gestion des paiements",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:relation": "node scripts/migrate_document_relation.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.1",
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.2",
+    "mysql2": "^3.14.1",
+    "nodemailer": "^7.0.5",
+    "nodemailer-express-handlebars": "^7.0.0",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["paiement", "microservice", "api"],
+  "author": "",
+  "license": "ISC"
+}
+
+
+
+
+

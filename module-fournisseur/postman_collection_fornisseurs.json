@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Module Fournisseur API",
+    "description": "Collection Postman pour tester toutes les API du module fournisseur",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Créer Fournisseur Simple",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Professionnel\",\n  \"civilite\": \"Homme\",\n  \"nom_prenom\": \"Jean Dupont SARL\",\n  \"station_id\": 1,\n  \"user_id\": 1,\n  \"identifiant_unique\": \"FOUR001\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs"]
+        }
+      }
+    },
+    {
+      "name": "Créer Fournisseur Complet",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Professionnel\",\n  \"civilite\": \"Femme\",\n  \"nom_prenom\": \"Marie Martin SA\",\n  \"station_id\": 1,\n  \"user_id\": 1,\n  \"identifiant_unique\": \"FOUR002\",\n  \"emails\": [\n    \"marie.martin@societe.fr\",\n    \"contact@societe.fr\",\n    \"comptabilite@societe.fr\"\n  ],\n  \"telephones\": [\n    {\n      \"type\": \"mobile\",\n      \"num_tel\": \"+33123456789\",\n      \"code_pays\": \"+33\"\n    },\n    {\n      \"type\": \"fixe\",\n      \"num_tel\": \"0123456789\",\n      \"code_pays\": \"+33\"\n    }\n  ],\n  \"adresses\": [\n    {\n      \"type\": \"adresse_fac\",\n      \"pays\": \"France\",\n      \"region\": \"Île-de-France\",\n      \"code_postal\": \"75001\",\n      \"adresse\": \"123 Rue de la Paix, Paris\"\n    },\n    {\n      \"type\": \"adresse_li\",\n      \"pays\": \"France\",\n      \"region\": \"Île-de-France\",\n      \"code_postal\": \"75002\",\n      \"adresse\": \"456 Avenue des Champs, Paris\"\n    }\n  ],\n  \"information\": {\n    \"encours_atorise\": \"50000\",\n    \"prix_id\": 1,\n    \"type_date\": \"jours\",\n    \"nb_date\": 30\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs"]
+        }
+      }
+    },
+    {
+      "name": "Lister Tous les Fournisseurs Actifs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs?page=1&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtenir Fournisseurs par Station",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs/station/1?page=1&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs", "station", "1"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtenir Fournisseurs Archivés par Station",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs/station/1/archive?page=1&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs", "station", "1", "archive"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtenir Fournisseur par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs", "1"]
+        }
+      }
+    },
+    {
+      "name": "Modifier Fournisseur",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Professionnel\",\n  \"civilite\": \"Homme\",\n  \"nom_prenom\": \"Jean Dupont SARL Modifié\",\n  \"identifiant_unique\": \"FOUR001_UPDATED\",\n  \"emails\": [\n    \"nouveau@jeandupont.fr\",\n    \"contact@jeandupont.fr\"\n  ],\n  \"telephones\": [\n    {\n      \"type\": \"mobile\",\n      \"num_tel\": \"+33987654321\",\n      \"code_pays\": \"+33\"\n    }\n  ],\n  \"adresses\": [\n    {\n      \"type\": \"adresse_fac\",\n      \"pays\": \"France\",\n      \"region\": \"Île-de-France\",\n      \"code_postal\": \"75001\",\n      \"adresse\": \"123 Rue de la Paix Modifiée, Paris\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs", "1"]
+        }
+      }
+    },
+    {
+      "name": "Archiver Fournisseur",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_archive\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs/1/archive",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs", "1", "archive"]
+        }
+      }
+    },
+    {
+      "name": "Désarchiver Fournisseur",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_archive\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs/1/archive",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs", "1", "archive"]
+        }
+      }
+    },
+    {
+      "name": "Test Fournisseur Individuel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Individuel\",\n  \"civilite\": \"Femme\",\n  \"nom_prenom\": \"Sophie Laurent\",\n  \"station_id\": 1,\n  \"user_id\": 1,\n  \"identifiant_unique\": \"FOUR003\",\n  \"emails\": [\n    \"sophie.laurent@email.com\"\n  ],\n  \"telephones\": [\n    {\n      \"type\": \"mobile\",\n      \"num_tel\": \"0678901234\",\n      \"code_pays\": \"+33\"\n    }\n  ],\n  \"adresses\": [\n    {\n      \"type\": \"adresse_fac\",\n      \"pays\": \"France\",\n      \"region\": \"Nouvelle-Aquitaine\",\n      \"code_postal\": \"33000\",\n      \"adresse\": \"987 Cours de l'Intendance, Bordeaux\"\n    }\n  ],\n  \"information\": {\n    \"encours_atorise\": \"10000\",\n    \"prix_id\": 2,\n    \"type_date\": \"mois\",\n    \"nb_date\": 2\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/fornisseurs",
+          "host": ["{{base_url}}"],
+          "path": ["api", "fornisseurs"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://192.168.1.14:3004"
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+classDiagram
+direction LR
+
+namespace ModuleDocument {
+  class Document {
+    +int id
+    +string ref_externe
+    +int reference_model_type
+    +date date
+    +date date_livraison
+    +text note
+    +decimal total_ht
+    +decimal total_tva
+    +decimal total_ttc
+    +decimal timbre_fiscal
+    +decimal net_payer
+    +int user_id
+    +int station_id
+    +int entrepot_id
+    +int entrepot_dest_id
+    +int type_document_id
+    +int statut_id
+    +int type_initial
+    +int document_original_id
+    +json hidden_client_fields
+    +json hidden_fournisseur_fields
+    +date created_at
+    +date updated_at
+  }
+  class TypeDocument { +int id; +string titre; +string prefix; +text description; +date created_at; +date updated_at }
+  class StatutDocument { +int id; +string titre; +text description; +string couleur; +date created_at; +date updated_at }
+  class Projet { +int id; +string id_projet; +string titre; +text description; +int document_id; +date created_at; +date updated_at }
+  class Entreprise { +int id; +string nom_entreprise; +text adresse; +string matricule_fiscale; +string telephone; +string email; +int document_id; +date created_at; +date updated_at }
+  class CoordonneBancaire { +int id; +string nom; +string rib; +string banque; +string agence; +int document_id; +date created_at; +date updated_at }
+  class LigneDocument {
+    +int id
+    +string libelle
+    +text description
+    +decimal qnt
+    +decimal prix_ht
+    +decimal remise
+    +decimal tva
+    +decimal total_ht
+    +decimal total_ttc
+    +int document_id
+    +int product_id
+    +string reference
+    +decimal prix_vente
+    +decimal prix_achat
+    +date created_at
+    +date updated_at
+  }
+  class AjoutLigne { +int id; +string contenu_text; +string rubrique; +bool separateur; +int sous_total; +int order; +int ligne_document_id; +date created_at; +date updated_at }
+  class EntrepotDoc { +int id; +string nom; +string adresse; +string ville; +string code_postal; +string pays; +int user_id; +int station_id; +date created_at; +date updated_at }
+  class ParametrageDoc {
+    +int id
+    +int document_id
+    +enum date_echeance
+    +int nbr_date
+    +string color
+    +string label
+    +bool aff_montant_ttc
+    +bool aff_code_bar
+    +bool aff_date_echeance
+    +bool aff_date_liv
+    +bool aff_montant_total
+    +bool aff_coordonnees
+    +bool reference
+    +bool quantite
+    +bool unite
+    +bool prix_unitaire
+    +bool tva
+    +bool remise
+    +date created_at
+    +date updated_at
+  }
+  class ClientDoc { +int id; +string nom_client; +string identifiant_unique; +text adresse; +string email; +string telephone; +int client_id; +int document_id; +date created_at; +date updated_at }
+  class FornisseurDoc { +int id; +string nom_entreprise; +string numero_identification_fiscale; +string responsable; +string phone; +text adresse; +string email; +int fournisseur_id; +int document_id; +date created_at; +date updated_at }
+  class TaxeDoc {
+    +int id
+    +int client_id
+    +int station_id
+    +string nom
+    +string label
+    +double valeur
+    +bool valeur_fixe
+    +bool valeur_pourcentage
+    +bool applique_avant_tva
+    +bool applique_apres_tva
+    +bool taxe_applique_sur_produits
+    +string type
+    +bool applique_sur_product
+    +bool statut
+  }
+  class LigneDocumentTaxe { +int id; +int ligne_document_id; +int taxe_id }
+  class ReferenceModelConfig { +int id; +int model_type; +int current_counter; +string prefix; +string description; +date created_at; +date updated_at }
+}
+
+namespace Stocks {
+  class ProductStockRef { +int id; +int product_id; +string ref_interne; +string nom; +decimal prix_achat; +decimal prix_vente; +date created_at; +date updated_at }
+  class EntrepotStock { +int id; +string nom; +string adresse; +string ville; +string code_postal; +string pays; +int station_id; +int user_id; +date created_at; +date updated_at }
+  class Stock { +int id; +int entrepot_id; +int product_id; +decimal quantity; +date created_at; +date updated_at }
+  class MouvementStock {
+    +int id
+    +int product_id
+    +int entrepot_id
+    +int entrepot_dest_id
+    +string type
+    +decimal quantite
+    +decimal stock_avant
+    +decimal stock_apres
+    +date date
+    +string reference_document
+    +int document_id
+    +date created_at
+    +date updated_at
+  }
+  class TypeDocumentRef { +int id; +string titre; +text description; +date created_at; +date updated_at }
+}
+
+namespace Products {
+  class Product {
+    +int id
+    +enum type
+    +string nom
+    +int tva_id
+    +decimal prix_unitaires
+    +string image
+    +int marque_id
+    +int categories_id
+    +int unite_id
+    +string ref_interne
+    +string ref_fabricant
+    +text description
+    +int station_id
+    +int client_id
+    +bool is_archive
+    +bool autoriser_vente_stock_vide
+    +decimal result_ht
+    +decimal result_ttc
+    +bool produit_avec_numero_serie
+    +int stock
+    +decimal quantity
+    +decimal valeur_unitaire
+    +date created_at
+    +date updated_at
+  }
+  class ListePrixProduct { +int id; +int prix_id; +enum bascul_calcul; +enum regles; +decimal montant; +decimal result_ttc; +decimal result_ht; +int product_id; +int client_id; +int station_id; +date created_at; +date updated_at }
+  class InformationLogistique { +int id; +int entrepot_id; +int minimum; +int maximum; +bool is_active_alert; +int product_id; +int client_id; +int station_id; +date created_at; +date updated_at }
+  class TaxesProduct { +int id; +int taxes_id; +int product_id; +int client_id; +int station_id; +string nom; +string label; +double valeur; +bool valeur_fixe; +bool valeur_pourcentage; +bool applique_avant_tva; +bool applique_apres_tva; +bool taxe_applique_sur_produits; +string type; +bool applique_sur_product; +bool statut }
+  class AddressProduct { +int id; +int station_id; +int user_id; +int product_id; +enum type; +string pays; +string region; +string code_postal; +text adresse; +date created_at; +date updated_at }
+  class TelephoneProduct { +int id; +int station_id; +int user_id; +int product_id; +enum type; +string num_tel; +string code_pays; +date created_at; +date updated_at }
+  class InformationSuplimentaireProduct { +int id; +string encours_atorise; +int prix_id; +enum type_date; +int nb_date; +int product_id; +int station_id; +int user_id; +date created_at; +date updated_at }
+  class EntrepotProduct { +int id; +string nom; +text adresse; +string ville; +string code_postal; +string pays; +int client_id; +int station_id; +date created_at; +date updated_at }
+}
+
+namespace ModuleClient {
+  class Client { +int id; +enum type; +enum civilite; +string nom_prenom; +int station_id; +int user_id; +string identifiant_unique; +string nom_entreprise; +string numero_identification_fiscale; +string site_web; +bool is_archive; +decimal solde_avance; +text note_avance; +date date_derniere_maj_avance; +int dernier_mouvement_avance_id; +decimal solde_client; +date created_at; +date updated_at }
+  class TelephoneClient { +int id; +int station_id; +int user_id; +int client_id; +enum type; +string num_tel; +string code_pays; +date created_at; +date updated_at }
+  class AddressClient { +int id; +int station_id; +int user_id; +int client_id; +enum type; +string pays; +string region; +string code_postal; +text adresse; +date created_at; +date updated_at }
+  class InformationSuplimentaireClient { +int id; +string encours_atorise; +int prix_id; +enum type_date; +int nb_date; +int client_id; +int station_id; +int user_id; +date created_at; +date updated_at }
+  class EmailClient { +int id; +int user_id; +int client_id; +int station_id; +string email; +date created_at; +date updated_at }
+  class SoldeAvanceClientMC { +int id; +int client_id; +int station_id; +decimal solde_avance; +text note_avance; +date created_at; +date updated_at }
+}
+
+namespace ModuleFournisseur {
+  class Fornisseur { +int id; +enum civilite; +string nom_entreprise; +string numero_identification_fiscale; +string site_web; +int station_id; +int user_id; +string identifiant_unique; +bool is_archive; +date created_at; +date updated_at }
+  class TelephoneFornisseur { +int id; +int station_id; +int user_id; +int fornisseur_id; +enum type; +string num_tel; +string code_pays; +date created_at; +date updated_at }
+  class AddressFornisseur { +int id; +int station_id; +int user_id; +int fornisseur_id; +enum type; +string pays; +string region; +string code_postal; +text adresse; +date created_at; +date updated_at }
+  class EmailFornisseur { +int id; +int user_id; +int fornisseur_id; +int station_id; +string email; +date created_at; +date updated_at }
+}
+
+namespace ModulePaiement {
+  class Paiement { +int id; +int document_id; +date date_paiement; +string reference; +decimal montant_total; +decimal montant_ttc; +decimal net_a_payer; +bool retenue_source; +decimal Montant_RS; +bool avec_timbre_fiscal; +decimal Taux_RS; +decimal montant_timbre_fiscal; +int user_id; +int station_id; +string statut; +int avoir_id; +string type }
+  class LignePaiement { +int id; +int paiement_id; +enum type_paiement; +decimal montant; +date date_reglement; +decimal solde_primaire; +decimal solde_secondaire; +string porteur; +int banque_id; +string numero_cheque; +text informations_virement; +int compte_bancaire_id; +string compte_source; +string numero_traite; +date date_echeance; +string statut; +enum solde_type; +string fichier }
+  class Avoir { +int id; +int paiement_id; +int document_id; +decimal montant; +string reference; +string action }
+  class PaiementNonAffecte { +int id; +int paiement_id; +int document_id; +date date; +string type; +string numero; +decimal montant; +string reference; +string action }
+}
+
+namespace ModuleTresorerie {
+  class Tresorerie { +int id; +date date_operation; +enum type_operation; +enum type_paiement; +decimal montant; +decimal montant_ttc; +int categorie_id; +enum methode_paiement; +int document_id; +int client_id; +int fournisseur_id; +bool depuis_avoir; +string document_reference; +string document_type; +decimal solde_primaire; +decimal solde_secondaire; +enum solde_type; +string numero_cheque; +string numero_traite; +date date_echeance; +string porteur; +int banque_id; +int compte_bancaire_id; +text informations_virement; +int remise_banque_id; +string numero_remise; +date date_banque; +text note; +text description; +int user_id; +int station_id; +enum statut; +date created_at; +date updated_at }
+  class SoldeTresorerie { +int id; +enum type_solde; +decimal montant_total; +decimal montant_retenue; +decimal montant_traites; +decimal montant_cheques; +decimal montant_espece; +int station_id; +int user_id; +date date_derniere_maj; +int dernier_mouvement_id; +date created_at; +date updated_at }
+  class CategorieTresorerie { +int id; +string nom; +text description; +string code; +enum type_categorie; +int station_id; +int user_id; +bool is_active; +date created_at; +date updated_at }
+  class RemiseBanque { +int id; +string numero_remise; +date date_remise; +date date_banque; +decimal montant_total; +enum type_remise; +int compte_bancaire_id; +int banque_id; +string nom_compte; +string nom_banque; +string code_bancaire; +string iban; +enum statut; +text note; +int station_id; +int user_id; +date created_at; +date updated_at }
+  class RemiseBanqueLigne { +int id; +int remise_banque_id; +int tresorerie_id; +enum type_ligne; +string numero; +decimal montant; +date date_echeance; +string porteur; +enum statut; +date date_rejet; +text motif_rejet; +date created_at; +date updated_at }
+  class HistoriqueSolde { +int id; +int tresorerie_id; +int solde_tresorerie_id; +enum type_solde; +decimal solde_avant; +decimal solde_apres; +decimal montant_mouvement; +enum type_mouvement; +date created_at }
+  class ChequeTraite { +int id; +enum type_operation; +enum type; +int client_id; +enum solde_type; +string numero_cheque; +string contact; +string porteur; +int banque_id; +date date_paiement; +date date_echeance; +date date_reglement; +text note; +string depuis; +decimal montant; +enum statut; +int tresorerie_id; +int station_id; +int user_id; +date created_at; +date updated_at }
+}
+
+namespace Parametre {
+  class StationParam { +int id; +int client_id; +int station_id; +string logo; +string label; +string nom_entreprise; +string matricule_fiscale; +string site_web }
+  class AdresseStation { +int id; +string pays; +string region; +string code_postal; +string adresse; +int station_id }
+  class TelephoneStation { +int id; +string numero; +string type; +int station_id; +int coordonnees_station_id }
+  class CoordonneesStation { +int id; +string prenom; +string nom; +string email; +int station_id }
+  class Prix { +int id; +int client_id; +int station_id; +string libelle; +bool statut }
+  class Banque { +int id; +int client_id; +int station_id; +string nom; +string swift; +string designation; +string agence; +string rib; +string logo; +date date_update; +bool statut }
+  class ListeBanques { +int id; +string nom; +string logo }
+  class ProjectsParam { +int id; +int client_id; +int station_id; +string libelle; +bool statut }
+  class TaxeParam { +int id; +int client_id; +int station_id; +string nom; +string label; +double valeur; +bool valeur_fixe; +bool valeur_pourcentage; +bool applique_avant_tva; +bool applique_apres_tva; +bool applique_tva; +bool taxe_applique_sur_produits; +string type; +bool applique_sur_product; +bool statut }
+  class Tva { +int id; +int client_id; +int station_id; +double valeur; +string type; +bool statut }
+  class Categorie { +int id; +int station_id; +int user_id; +string libelle; +date created_at; +date updated_at }
+  class Unite { +int id; +int station_id; +int user_id; +string libelle; +date created_at; +date updated_at }
+  class Marque { +int id; +int station_id; +int user_id; +string libelle; +date created_at; +date updated_at }
+  class ParametreDocumentParam { +int id; +int station_id; +tinyint modele; +enum langue; +bool active_bon_liv; +text image_cachet; +int modele_reference; +enum document_category; +date created_at; +date updated_at }
+  class VenteAchat { +int id; +int parametre_document_id; +int station_id; +int type_document_id; +bool aff_montant_totaux; +bool aff_inf_contact; +bool aff_courte_desp; +bool aff_num_bn_liv; +text note; +string label; +string couleur; +enum date_paiement; +int nb_date; +bool insr_orig_artcl; +bool insr_qr_cd; +date created_at; +date updated_at }
+}
+
+namespace ClientAuth {
+  class User { +int id; +string first_name; +string last_name; +string email; +string phone; +string web_site; +string password; +bool is_active; +string token }
+  class StationUser { +int id; +string label; +string logo; +string nb_employer; +int id_user }
+}
+
+%% Relations principales déclarées dans les index.js
+TypeDocument "1" --> "*" Document : type_document_id
+StatutDocument "1" --> "*" Document : statut_id
+EntrepotDoc "1" --> "*" Document : entrepot_id
+Document "1" --> "*" Projet : document_id
+Document "1" --> "*" Entreprise : document_id
+Document "1" --> "*" CoordonneBancaire : document_id
+Document "1" --> "*" LigneDocument : document_id
+LigneDocument "1" --> "*" AjoutLigne : ligne_document_id
+LigneDocument "*" --> "*" TaxeDoc : lignes_document_taxe
+Document "1" --> "1" ParametrageDoc : document_id
+Document "1" --> "*" ClientDoc : document_id
+Document "1" --> "*" FornisseurDoc : document_id
+
+ProductStockRef "1" --> "*" Stock : product_id
+EntrepotStock "1" --> "*" Stock : entrepot_id
+ProductStockRef "1" --> "*" MouvementStock : product_id
+EntrepotStock "1" --> "*" MouvementStock : entrepot_id
+
+Product "1" --> "*" ListePrixProduct : product_id
+Product "1" --> "*" InformationLogistique : product_id
+Product "1" --> "*" TaxesProduct : product_id
+
+Client "1" --> "*" TelephoneClient : client_id
+Client "1" --> "*" AddressClient : client_id
+Client "1" --> "*" InformationSuplimentaireClient : client_id
+Client "1" --> "*" EmailClient : client_id
+Client "1" --> "*" SoldeAvanceClientMC : client_id
+
+Fornisseur "1" --> "*" TelephoneFornisseur : fornisseur_id
+Fornisseur "1" --> "*" AddressFornisseur : fornisseur_id
+Fornisseur "1" --> "*" EmailFornisseur : fornisseur_id
+
+Paiement "1" --> "*" LignePaiement : paiement_id
+Paiement "1" --> "*" Avoir : paiement_id
+Paiement "1" --> "*" PaiementNonAffecte : paiement_id
+
+CategorieTresorerie "1" --> "*" Tresorerie : categorie_id
+RemiseBanque "1" --> "*" Tresorerie : remise_banque_id
+RemiseBanque "1" --> "*" RemiseBanqueLigne : remise_banque_id
+Tresorerie "1" --> "*" RemiseBanqueLigne : tresorerie_id
+Tresorerie "1" --> "*" HistoriqueSolde : tresorerie_id
+SoldeTresorerie "1" --> "*" HistoriqueSolde : solde_tresorerie_id
+Tresorerie "1" --> "*" ChequeTraite : tresorerie_id
+Tresorerie "1" --> "1" SoldeTresorerie : dernier_mouvement_id
+
+StationParam "1" --> "*" AdresseStation : station_id
+StationParam "1" --> "*" TelephoneStation : station_id
+StationParam "1" --> "*" CoordonneesStation : station_id
+CoordonneesStation "1" --> "*" TelephoneStation : coordonnees_station_id
+ParametreDocumentParam "1" --> "*" VenteAchat : parametre_document_id
+
+User "1" --> "*" StationUser : id_user

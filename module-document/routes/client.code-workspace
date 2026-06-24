@@ -1,0 +1,34 @@
+{
+	"folders": [
+		{
+			"path": "../../client"
+		},
+		{
+			"path": "../../database"
+		},
+		{
+			"path": "../../gateway"
+		},
+		{
+			"path": "../../module-client"
+		},
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../module-fournisseur"
+		},
+		{
+			"path": "../../parametre"
+		},
+		{
+			"path": "../../products"
+		},
+		{
+			"path": "../../stocks"
+		},
+		{
+			"path": "../../module-paiement"
+		}
+	]
+}

@@ -1,0 +1,89 @@
+{
+  "date": "2025-12-24T10:00:00.000Z",
+  "date_livraison": "2025-12-30T10:00:00.000Z",
+  "note": "Document de test avec parametrage_doc",
+  "timbre_fiscal": 0.60,
+  "user_id": 1,
+  "station_id": 11,
+  "entrepot_id": 2,
+  "type_document_id": 7,
+  "statut_id": 2,
+  
+  "parametrage_doc": {
+    "date_echeance": "jours",
+    "nbr_date": 30,
+    "color": "#FF5733",
+    "label": "Paramétrage personnalisé",
+    "aff_montant_ttc": true,
+    "aff_code_bar": true,
+    "aff_date_echeance": true,
+    "aff_date_liv": true,
+    "aff_montant_total": true,
+    "aff_coordonnees": true,
+    "reference": true,
+    "quantite": true,
+    "unite": true,
+    "prix_unitaire": true,
+    "tva": true,
+    "remise": true
+  },
+  
+  "client_id": 6,
+  
+  "lignes_document": [
+    {
+      "libelle": "Produit 1",
+      "qnt": 2,
+      "prix_ht": 100.00,
+      "remise": 5.00,
+      "tva": 20.00,
+      "product_id": 164,
+      "ajout_ligne": [
+        {
+          "contenu_text": "Note additionnelle",
+          "rubrique": "Remarques",
+          "separateur": false,
+          "sous_total": 0,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "libelle": "Produit 2",
+      "qnt": 1,
+      "prix_ht": 50.00,
+      "remise": 0,
+      "tva": 20.00,
+      "product_id": 165
+    }
+  ],
+  
+  "projets": [
+    {
+      "nom": "Projet A",
+      "description": "Description du projet"
+    }
+  ],
+  
+  "entreprises": [
+    {
+      "nom": "Entreprise XYZ",
+      "adresse": "123 Rue Example",
+      "ville": "Paris",
+      "code_postal": "75001",
+      "pays": "France",
+      "email": "contact@example.com",
+      "telephone": "+33123456789"
+    }
+  ],
+  
+  "coordonnees_bancaires": [
+    {
+      "nom_banque": "Banque Example",
+      "iban": "FR76 1234 5678 9012 3456 7890 123",
+      "bic": "BANKFRPP",
+      "titulaire": "Entreprise XYZ"
+    }
+  ]
+}
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation API - Stations (Service Client)</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f5f5f5;color:#333}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .header{background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;padding:28px;border-radius:12px}
+    .header h1{margin:0 0 6px 0}
+    .card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:20px 0}
+    .title{padding:18px 22px;border-bottom:1px solid #eee;font-size:20px;color:#374151}
+    .content{padding:22px}
+    .endpoint{border-left:4px solid #14b8a6;background:#f9fafb;padding:16px;border-radius:6px;margin:14px 0}
+    .method{display:inline-block;padding:4px 10px;border-radius:14px;font-weight:600;font-size:12px;margin-right:8px}
+    .get{background:#10b981;color:#fff}
+    .url{font-family:Consolas,Monaco,monospace;background:#eef2f7;padding:8px 10px;border-radius:6px;margin:8px 0;word-break:break-all}
+    .block{background:#111827;color:#d1d5db;padding:14px;border-radius:8px;overflow:auto}
+    .param{display:flex;gap:12px;padding:10px;background:#fff;border:1px solid #eee;border-radius:8px;margin:8px 0}
+    .param .name{min-width:120px;color:#2563eb;font-weight:600}
+    .param .type{min-width:90px;color:#6b7280;font-style:italic}
+    .info{background:#e0f2fe;border:1px solid #bae6fd;padding:14px;border-radius:8px;color:#0c4a6e}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>API Stations</h1>
+      <p>Service Client - Consultation des stations</p>
+    </div>
+
+    <div class="card">
+      <div class="title">Vue d'ensemble</div>
+      <div class="content">
+        <p>Endpoints des stations exposés par le service client et utilisables via le Gateway.</p>
+        <div class="info">Base URL via gateway: <b>http://192.168.1.14:4000/api/users/stations</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Endpoints</div>
+      <div class="content">
+        <div class="endpoint">
+          <h3><span class="method get get">GET</span> Vérifier l'existence d'une station</h3>
+          <div class="url">GET /api/users/stations/verify?station_id=ID&client_id=ID</div>
+          <div class="param"><div class="name">station_id</div><div class="type">Integer</div><div>Query param (obligatoire)</div></div>
+          <div class="param"><div class="name">client_id</div><div class="type">Integer</div><div>Query param (obligatoire)</div></div>
+          <div class="block"><pre>GET /api/users/stations/verify?station_id=1&client_id=1</pre></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method get get">GET</span> Liste des stations d'un client</h3>
+          <div class="url">GET /api/users/stations/client/:client_id</div>
+          <div class="param"><div class="name">client_id</div><div class="type">Integer</div><div>URL param</div></div>
+          <div class="block"><pre>GET /api/users/stations/client/1</pre></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method get get">GET</span> Détails d'une station</h3>
+          <div class="url">GET /api/users/stations/:id</div>
+          <div class="param"><div class="name">id</div><div class="type">Integer</div><div>URL param</div></div>
+          <div class="block"><pre>GET /api/users/stations/1</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

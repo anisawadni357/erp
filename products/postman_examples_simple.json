@@ -1,0 +1,223 @@
+{
+  "examples": {
+    "create_product_with_taxes_complete": {
+      "description": "Créer un produit complet avec plusieurs taxes",
+      "method": "POST",
+      "url": "http://localhost:3004/api/products",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "matériel",
+        "nom": "Ordinateur portable Dell Inspiron 15",
+        "tva_id": 1,
+        "taxe_id": 1,
+        "prix_unitaires": 899.99,
+        "image": "https://example.com/images/dell-inspiron-15.jpg",
+        "marque_id": 1,
+        "categories_id": 1,
+        "unite_id": 1,
+        "ref_interne": "ORD-DELL-001",
+        "ref_fabricant": "DELL-INSP-15-2024",
+        "description": "Ordinateur portable Dell Inspiron 15 pouces avec processeur Intel i5, 8GB RAM, 256GB SSD.",
+        "station_id": 1,
+        "client_id": 1,
+        "autoriser_vente_stock_vide": false,
+        "result_ht": 899.99,
+        "result_ttc": 1070.99,
+        "produit_avec_numero_serie": true,
+        "taxes": [
+          {
+            "taxes_id": null,
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Taxe Eco-Contribution",
+            "label": "Eco-Taxe",
+            "valeur": 5.50,
+            "valeur_fixe": true,
+            "valeur_pourcentage": false,
+            "applique_avant_tva": true,
+            "applique_apres_tva": false,
+            "taxe_applique_sur_produits": true,
+            "type": "+",
+            "applique_sur_product": true,
+            "statut": true
+          },
+          {
+            "taxes_id": null,
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Taxe de Recyclage",
+            "label": "Recyclage",
+            "valeur": 2.00,
+            "valeur_fixe": true,
+            "valeur_pourcentage": false,
+            "applique_avant_tva": false,
+            "applique_apres_tva": true,
+            "taxe_applique_sur_produits": true,
+            "type": "+",
+            "applique_sur_product": true,
+            "statut": true
+          },
+          {
+            "taxes_id": null,
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Remise Promotionnelle",
+            "label": "Promo",
+            "valeur": 10.00,
+            "valeur_fixe": false,
+            "valeur_pourcentage": true,
+            "applique_avant_tva": true,
+            "applique_apres_tva": false,
+            "taxe_applique_sur_produits": true,
+            "type": "-",
+            "applique_sur_product": true,
+            "statut": true
+          }
+        ]
+      }
+    },
+    "create_product_with_taxes_minimal": {
+      "description": "Créer un produit simple avec une seule taxe (champs minimaux)",
+      "method": "POST",
+      "url": "http://localhost:3004/api/products",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "matériel",
+        "nom": "Produit Test avec Taxe",
+        "station_id": 1,
+        "client_id": 1,
+        "taxes": [
+          {
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Taxe Simple",
+            "valeur": 15.00,
+            "type": "+"
+          }
+        ]
+      }
+    },
+    "update_product_with_taxes": {
+      "description": "Mettre à jour un produit avec nouvelles taxes (remplace toutes les taxes existantes)",
+      "method": "PUT",
+      "url": "http://localhost:3004/api/products/1",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "matériel",
+        "nom": "Produit Mis à Jour",
+        "prix_unitaires": 999.99,
+        "station_id": 1,
+        "client_id": 1,
+        "taxes": [
+          {
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Nouvelle Taxe Eco",
+            "label": "Eco-Taxe V2",
+            "valeur": 7.00,
+            "valeur_fixe": true,
+            "valeur_pourcentage": false,
+            "applique_avant_tva": true,
+            "applique_apres_tva": false,
+            "taxe_applique_sur_produits": true,
+            "type": "+",
+            "applique_sur_product": true,
+            "statut": true
+          },
+          {
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Remise Fidélité",
+            "valeur": 5.00,
+            "valeur_pourcentage": true,
+            "type": "-",
+            "statut": true
+          }
+        ]
+      }
+    },
+    "create_product_with_taxes_percentage": {
+      "description": "Créer un produit avec taxes en pourcentage",
+      "method": "POST",
+      "url": "http://localhost:3004/api/products",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "service",
+        "nom": "Service de Maintenance",
+        "station_id": 1,
+        "client_id": 1,
+        "prix_unitaires": 150.00,
+        "taxes": [
+          {
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Taxe Service (5%)",
+            "valeur": 5.00,
+            "valeur_fixe": false,
+            "valeur_pourcentage": true,
+            "applique_avant_tva": true,
+            "type": "+"
+          },
+          {
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Remise Volume (10%)",
+            "valeur": 10.00,
+            "valeur_fixe": false,
+            "valeur_pourcentage": true,
+            "applique_avant_tva": true,
+            "type": "-"
+          }
+        ]
+      }
+    },
+    "create_product_with_taxes_fixed": {
+      "description": "Créer un produit avec taxes fixes",
+      "method": "POST",
+      "url": "http://localhost:3004/api/products",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "type": "matériel",
+        "nom": "Produit avec Taxes Fixes",
+        "station_id": 1,
+        "client_id": 1,
+        "prix_unitaires": 500.00,
+        "taxes": [
+          {
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Frais de Manutention",
+            "valeur": 10.00,
+            "valeur_fixe": true,
+            "valeur_pourcentage": false,
+            "applique_avant_tva": true,
+            "type": "+"
+          },
+          {
+            "client_id": 1,
+            "station_id": 1,
+            "nom": "Frais de Livraison",
+            "valeur": 15.00,
+            "valeur_fixe": true,
+            "valeur_pourcentage": false,
+            "applique_apres_tva": true,
+            "type": "+"
+          }
+        ]
+      }
+    }
+  }
+}
+
+
+

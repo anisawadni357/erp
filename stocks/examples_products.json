@@ -1,0 +1,45 @@
+{
+  "examples": {
+    "create_product": {
+      "description": "Exemple pour créer un produit",
+      "method": "POST",
+      "url": "/api/stock/products",
+      "body": {
+        "ref_interne": "PROD-2026-001",
+        "nom": "Produit Test",
+        "prix_achat": "100.50",
+        "prix_vente": "150.75"
+      }
+    },
+    "get_all_products": {
+      "description": "Exemple pour récupérer tous les produits",
+      "method": "GET",
+      "url": "/api/stock/products?page=1&limit=10",
+      "query_params": {
+        "page": 1,
+        "limit": 10,
+        "ref_interne": "PROD-2026",
+        "nom": "Test"
+      }
+    },
+    "get_product_by_id": {
+      "description": "Exemple pour récupérer un produit par ID",
+      "method": "GET",
+      "url": "/api/stock/products/1"
+    },
+    "update_product": {
+      "description": "Exemple pour mettre à jour un produit",
+      "method": "PUT",
+      "url": "/api/stock/products/1",
+      "body": {
+        "nom": "Produit Test Modifié",
+        "prix_vente": "175.00"
+      }
+    },
+    "delete_product": {
+      "description": "Exemple pour supprimer un produit",
+      "method": "DELETE",
+      "url": "/api/stock/products/1"
+    }
+  }
+}

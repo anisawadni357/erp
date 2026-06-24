@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation API - Banques</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f5f5f5;color:#333}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .header{background:linear-gradient(135deg,#8b5cf6,#06b6d4);color:#fff;padding:28px;border-radius:12px}
+    .header h1{margin:0 0 6px 0}
+    .card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:20px 0}
+    .title{padding:18px 22px;border-bottom:1px solid #eee;font-size:20px;color:#374151}
+    .content{padding:22px}
+    .endpoint{border-left:4px solid #8b5cf6;background:#f9fafb;padding:16px;border-radius:6px;margin:14px 0}
+    .method{display:inline-block;padding:4px 10px;border-radius:14px;font-weight:600;font-size:12px;margin-right:8px}
+    .get{background:#10b981;color:#fff}.post{background:#3b82f6;color:#fff}.put{background:#f59e0b;color:#111}
+    .url{font-family:Consolas,Monaco,monospace;background:#eef2f7;padding:8px 10px;border-radius:6px;margin:8px 0;word-break:break-all}
+    .block{background:#111827;color:#d1d5db;padding:14px;border-radius:8px;overflow:auto}
+    .param{display:flex;gap:12px;padding:10px;background:#fff;border:1px solid #eee;border-radius:8px;margin:8px 0}
+    .param .name{min-width:120px;color:#2563eb;font-weight:600}
+    .param .type{min-width:90px;color:#6b7280;font-style:italic}
+    .resp{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin:10px 0}
+    .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
+    .ok{background:#d1fae5;color:#065f46}.err{background:#fee2e2;color:#991b1b}
+    .info{background:#e0f2fe;border:1px solid #bae6fd;padding:14px;border-radius:8px;color:#0c4a6e}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>API Banques</h1>
+      <p>Service Paramètre - Gestion des banques par station</p>
+    </div>
+
+    <div class="card">
+      <div class="title">Vue d'ensemble</div>
+      <div class="content">
+        <p>Gère les banques liées à une station. Architecture microservices, pas de clés étrangères en base.</p>
+        <div class="info">Base URL via gateway: <b>http://192.168.1.14:4000/api/settings/banque</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Endpoints</div>
+      <div class="content">
+        <div class="endpoint">
+          <h3><span class="method get get">GET</span> Banque par ID</h3>
+          <div class="url">GET /api/settings/banque/id/:id_station/:id</div>
+          <div class="param"><div class="name">id_station</div><div class="type">Integer</div><div>Station</div></div>
+          <div class="param"><div class="name">id</div><div class="type">Integer</div><div>ID banque</div></div>
+          <div class="block"><pre>GET /api/settings/banque/id/1/3</pre></div>
+          <div class="resp"><div><span class="badge ok">200 OK</span> Réponse</div>
+          <div class="block"><pre>{
+  "success": true,
+  "banque": { "id": 3, "station_id": 1, "nom": "BIAT", "rib": "..." }
+}</pre></div></div>
+          <div class="resp"><div><span class="badge err">404 Not Found</span> Banque introuvable</div>
+          <div class="block"><pre>{ "success": false, "message": "Banque introuvable" }</pre></div></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method get get">GET</span> Banques d'une station</h3>
+          <div class="url">GET /api/settings/banque/:id_station</div>
+          <div class="param"><div class="name">id_station</div><div class="type">Integer</div><div>Station cible</div></div>
+          <div class="block"><pre>GET /api/settings/banque/1</pre></div>
+          <div class="resp"><div><span class="badge ok">200 OK</span> Réponse</div>
+          <div class="block"><pre>{
+  "success": true,
+  "banques": [ { "id": 1, "station_id": 1, "nom": "BIAT", "rib": "..." } ]
+}</pre></div></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method post post">POST</span> Créer une banque</h3>
+          <div class="url">POST /api/settings/banque/:id_station</div>
+          <div class="param"><div class="name">id_station</div><div class="type">Integer</div><div>URL param</div></div>
+          <div class="param"><div class="name">client_id</div><div class="type">Integer</div><div>Body</div></div>
+          <div class="param"><div class="name">nom, rib, logo, designation, swift, agence, statut</div><div class="type">Divers</div><div>Body</div></div>
+          <div class="block"><pre>POST /api/settings/banque/1
+Content-Type: application/json
+{
+  "client_id": 1,
+  "nom": "BIAT",
+  "rib": "TN5900...",
+  "statut": true
+}</pre></div>
+          <div class="resp"><div><span class="badge ok">200 OK</span> Réponse</div>
+          <div class="block"><pre>{ "success": true, "banques": [ ... ] }</pre></div></div>
+        </div>
+
+        <div class="endpoint">
+          <h3><span class="method put put">PUT</span> Mettre à jour une banque</h3>
+          <div class="url">PUT /api/settings/banque/:id_station/:id</div>
+          <div class="param"><div class="name">id_station</div><div class="type">Integer</div><div>URL</div></div>
+          <div class="param"><div class="name">id</div><div class="type">Integer</div><div>URL</div></div>
+          <div class="param"><div class="name">champs modifiables</div><div class="type">Divers</div><div>nom, rib, logo, designation, swift, agence, statut, date_update</div></div>
+          <div class="block"><pre>PUT /api/settings/banque/1/3
+Content-Type: application/json
+{ "nom": "BIAT Centre", "statut": true }</pre></div>
+          <div class="resp"><div><span class="badge ok">200 OK</span> Réponse</div>
+          <div class="block"><pre>{ "success": true, "banques": [ ... ] }</pre></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Modèle</div>
+      <div class="content">
+        <div class="param"><div class="name">id</div><div class="type">Integer</div><div>Clé primaire</div></div>
+        <div class="param"><div class="name">client_id</div><div class="type">Integer</div><div>Client</div></div>
+        <div class="param"><div class="name">station_id</div><div class="type">Integer</div><div>Station</div></div>
+        <div class="param"><div class="name">nom, rib, logo, designation, swift, agence</div><div class="type">String</div><div>Champs texte</div></div>
+        <div class="param"><div class="name">date_update</div><div class="type">Datetime</div><div>Mis à jour auto côté app</div></div>
+        <div class="param"><div class="name">statut</div><div class="type">Boolean</div><div>Actif/inactif</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

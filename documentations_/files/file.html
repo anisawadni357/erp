@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation API - Upload de Fichiers</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f5f5f5;color:#333}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .header{background:linear-gradient(135deg,#ea580c,#f59e0b);color:#fff;padding:28px;border-radius:12px}
+    .header h1{margin:0 0 6px 0}
+    .card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:20px 0}
+    .title{padding:18px 22px;border-bottom:1px solid #eee;font-size:20px;color:#374151}
+    .content{padding:22px}
+    .endpoint{border-left:4px solid #ea580c;background:#f9fafb;padding:16px;border-radius:6px;margin:14px 0}
+    .method{display:inline-block;padding:4px 10px;border-radius:14px;font-weight:600;font-size:12px;margin-right:8px}
+    .post{background:#3b82f6;color:#fff}
+    .url{font-family:Consolas,Monaco,monospace;background:#eef2f7;padding:8px 10px;border-radius:6px;margin:8px 0;word-break:break-all}
+    .block{background:#111827;color:#d1d5db;padding:14px;border-radius:8px;overflow:auto}
+    .param{display:flex;gap:12px;padding:10px;background:#fff;border:1px solid #eee;border-radius:8px;margin:8px 0}
+    .param .name{min-width:140px;color:#2563eb;font-weight:600}
+    .param .type{min-width:110px;color:#6b7280;font-style:italic}
+    .info{background:#e0f2fe;border:1px solid #bae6fd;padding:14px;border-radius:8px;color:#0c4a6e}
+    .resp{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin:10px 0}
+    .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
+    .ok{background:#d1fae5;color:#065f46}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>API Upload de Fichiers</h1>
+      <p>Serveur d'upload dédié - Un seul endpoint POST /api/uploadfile</p>
+    </div>
+
+    <div class="card">
+      <div class="title">Vue d'ensemble</div>
+      <div class="content">
+        <p>Cette documentation décrit l'API d'un serveur séparé dédié à l'upload d'images. L'API expose un unique endpoint pour téléverser un ou plusieurs fichiers.</p>
+        <div class="info">Base URL (exemple): <b>http://files.example.local:5000</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Endpoint</div>
+      <div class="content">
+        <div class="endpoint">
+          <h3><span class="method post">POST</span> Upload de fichiers</h3>
+          <div class="url">POST /api/uploadfile</div>
+          <p>Accepte un formulaire <b>multipart/form-data</b> avec un ou plusieurs champs <b>images</b>.</p>
+
+          <h3>Paramètres (form-data)</h3>
+          <div class="param"><div class="name">images</div><div class="type">File[]</div><div>Un ou plusieurs fichiers image (jpg, png, jpeg, webp)</div></div>
+
+          <h3>Exemple cURL</h3>
+          <div class="block"><pre>curl -X POST "http://files.example.local:5000/api/uploadfile" \
+  -H "Accept: application/json" \
+  -F "images=@C:/path/to/photo1.jpg" \
+  -F "images=@C:/path/to/photo2.png"</pre></div>
+
+          <h3>Exemple JavaScript (Fetch)</h3>
+          <div class="block"><pre>const form = new FormData();
+form.append('images', fileInput.files[0]); // input type="file" multiple
+
+fetch('http://files.example.local:5000/api/uploadfile', {
+  method: 'POST',
+  body: form
+})
+.then(r => r.json())
+.then(console.log)
+.catch(console.error);</pre></div>
+
+          <div class="resp">
+            <div><span class="badge ok">200 OK</span> Réponse (exemple)</div>
+            <div class="block"><pre>{
+  "success": true,
+  "files": [
+    { "filename": "photo1-uuid.jpg", "url": "http://files.example.local:5000/uploads/photo1-uuid.jpg", "size": 123456 },
+    { "filename": "photo2-uuid.png", "url": "http://files.example.local:5000/uploads/photo2-uuid.png", "size": 98765 }
+  ]
+}</pre></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Bonnes pratiques</div>
+      <div class="content">
+        <ul>
+          <li>Limiter la taille des fichiers côté client et serveur.</li>
+          <li>Accepter uniquement les types mime d'images attendus (image/jpeg, image/png, image/webp).</li>
+          <li>Générer des noms uniques et renvoyer des URLs publiques.</li>
+          <li>Protéger l'endpoint (clé API, JWT, IP allowlist) selon le besoin.</li>
+          <li>Stocker les fichiers dans un répertoire séparé (ex. /uploads) ou un stockage objet (S3, MinIO).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

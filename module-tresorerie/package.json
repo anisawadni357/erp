@@ -1,0 +1,24 @@
+{
+  "name": "module-tresorerie",
+  "version": "1.0.0",
+  "description": "Microservice pour la gestion de la trésorerie",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.1",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["tresorerie", "microservice", "api", "finance"],
+  "author": "",
+  "license": "ISC"
+}
+

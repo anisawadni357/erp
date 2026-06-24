@@ -1,0 +1,43 @@
+{
+	"folders": [
+		{
+			"path": "../.idea"
+		},
+		{
+			"path": "../client"
+		},
+		{
+			"path": "../database"
+		},
+		{
+			"path": "../documentations_"
+		},
+		{
+			"path": "../gateway"
+		},
+		{
+			"path": "../module-client"
+		},
+		{
+			"path": "../module-document"
+		},
+		{
+			"path": "../module-fournisseur"
+		},
+		{
+			"path": "../module-paiement"
+		},
+		{
+			"path": "../parametre"
+		},
+		{
+			"path": "../products"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../uploadsFiles"
+		}
+	]
+}
